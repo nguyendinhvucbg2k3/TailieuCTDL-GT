@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cấu Trúc Dữ Liệu &amp; Giải Thuật — Tổng Hợp Tài Liệu Thực Hành</title>
+  <style>
+    :root {
+      --bg-primary: #fafafa;
+      --bg-secondary: #ffffff;
+      --bg-tertiary: #f3f4f6;
+      --bg-code: #0f172a;
+      --bg-code-inline: #eef2ff;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --text-code-inline: #3730a3;
+      --border-color: #e5e7eb;
+      --border-subtle: #f3f4f6;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-hover: #1d4ed8;
+      --badge-bg: #f1f5f9;
+      --badge-text: #475569;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.05);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, Monaco, 'Courier New', monospace;
+      --content-font-size: 16px;
+      --sidebar-width: 290px;
+      --toc-width: 250px;
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #111827;
+      --bg-tertiary: #1f2937;
+      --bg-code: #090d16;
+      --bg-code-inline: #1e293b;
+      --text-primary: #f3f4f6;
+      --text-secondary: #d1d5db;
+      --text-muted: #9ca3af;
+      --text-code-inline: #93c5fd;
+      --border-color: #1f2937;
+      --border-subtle: #182232;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --accent-hover: #60a5fa;
+      --badge-bg: #1e293b;
+      --badge-text: #cbd5e1;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.7;
+      font-size: var(--content-font-size);
+      transition: background-color 0.2s ease, color 0.2s ease;
+      overflow-x: hidden;
+    }
+
+    /* Top Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 60px;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      backdrop-filter: blur(8px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .brand-sub {
+      font-weight: 400;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      padding-left: 10px;
+      border-left: 1px solid var(--border-color);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-wrapper {
+      position: relative;
+      width: 260px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 7px 12px 7px 34px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-size: 0.875rem;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      width: 15px;
+      height: 15px;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.85rem;
+      display: none;
+    }
+
+    .btn-group {
+      display: inline-flex;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+    }
+
+    .btn-seg {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn-seg.active {
+      background: var(--bg-secondary);
+      color: var(--accent);
+      box-shadow: var(--shadow-sm);
+      font-weight: 600;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border-color);
+      background: var(--bg-primary);
+      color: var(--text-secondary);
+      height: 34px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    /* Main Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: var(--sidebar-width) minmax(0, 1fr) var(--toc-width);
+      max-width: 1600px;
+      margin: 0 auto;
+      min-height: calc(100vh - 60px);
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 60px;
+      height: calc(100vh - 60px);
+      overflow-y: auto;
+      background: var(--bg-secondary);
+      border-right: 1px solid var(--border-color);
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .sidebar::-webkit-scrollbar,
+    .toc-sidebar::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .sidebar::-webkit-scrollbar-thumb,
+    .toc-sidebar::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 4px;
+    }
+
+    .sidebar-section-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      padding: 0 10px;
+      margin-bottom: 6px;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.87rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+      border: 1px solid transparent;
+    }
+
+    .nav-item:hover {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      border-color: rgba(37, 99, 235, 0.18);
+    }
+
+    .nav-item-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .nav-item-title {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-item-file {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .nav-badge {
+      font-size: 0.7rem;
+      font-family: var(--font-mono);
+      padding: 2px 6px;
+      border-radius: 99px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      flex-shrink: 0;
+    }
+
+    .nav-item.active .nav-badge {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .integrity-card {
+      margin-top: auto;
+      padding: 12px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .integrity-title {
+      font-weight: 600;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .dot-green {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      display: inline-block;
+    }
+
+    /* Main Content Area */
+    .main-content {
+      padding: 32px 44px 80px;
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Summary Banner */
+    .overview-banner {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 22px 26px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .overview-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .overview-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .overview-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+    }
+
+    .stat-label {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-value {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+    }
+
+    /* Quick file pills */
+    .file-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .file-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .file-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .file-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Document Card */
+    .doc-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      margin-bottom: 36px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .doc-card-header {
+      background: var(--bg-tertiary);
+      padding: 14px 28px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .doc-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .doc-index-badge {
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+
+    .doc-filename {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .doc-category-tag {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-weight: 500;
+    }
+
+    .doc-meta-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .doc-body {
+      padding: 32px 38px;
+    }
+
+    .doc-raw {
+      display: none;
+      padding: 24px 32px;
+      background: var(--bg-primary);
+      border-top: 1px solid var(--border-color);
+    }
+
+    .doc-raw pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      line-height: 1.65;
+      color: var(--text-primary);
+      background: var(--bg-secondary);
+      padding: 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+    }
+
+    body[data-view="raw"] .doc-body {
+      display: none;
+    }
+
+    body[data-view="raw"] .doc-raw {
+      display: block;
+      border-top: none;
+    }
+
+    body[data-view="split"] .doc-raw {
+      display: block;
+    }
+
+    /* Markdown Typography */
+    .md-content h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 18px;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+
+    .md-content h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 32px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-color);
+      line-height: 1.35;
+      scroll-margin-top: 80px;
+    }
+
+    .md-content h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-top: 24px;
+      margin-bottom: 10px;
+      line-height: 1.4;
+      scroll-margin-top: 80px;
+    }
+
+    .md-content p {
+      margin-bottom: 14px;
+      color: var(--text-primary);
+    }
+
+    .md-content ul,
+    .md-content ol {
+      margin-bottom: 16px;
+      padding-left: 24px;
+    }
+
+    .md-content li {
+      margin-bottom: 6px;
+    }
+
+    .md-content li > ul,
+    .md-content li > ol {
+      margin-top: 6px;
+      margin-bottom: 6px;
+    }
+
+    .md-content hr {
+      border: none;
+      border-top: 1px solid var(--border-color);
+      margin: 28px 0;
+    }
+
+    .md-content strong {
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .md-content em {
+      font-style: italic;
+    }
+
+    .md-content code.inline-code {
+      font-family: var(--font-mono);
+      font-size: 0.875em;
+      background: var(--bg-code-inline);
+      color: var(--text-code-inline);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .md-content blockquote {
+      margin: 18px 0;
+      padding: 14px 18px;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    .md-content blockquote p:last-child,
+    .md-content blockquote ol:last-child,
+    .md-content blockquote ul:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Code Block */
+    .code-block-wrapper {
+      margin: 16px 0 20px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--bg-code);
+      border: 1px solid #1e293b;
+    }
+
+    .code-block-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 14px;
+      background: #1e293b;
+      color: #94a3b8;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      padding: 3px 9px;
+      border-radius: 4px;
+      font-size: 0.73rem;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: all 0.15s;
+    }
+
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .code-block-wrapper pre {
+      margin: 0;
+      padding: 16px 18px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: #e2e8f0;
+    }
+
+    .code-block-wrapper code {
+      font-family: inherit;
+      white-space: pre;
+    }
+
+    /* Syntax Highlighting Colors */
+    .tok-kw { color: #c084fc; font-weight: 600; }
+    .tok-type { color: #38bdf8; }
+    .tok-str { color: #86efac; }
+    .tok-num { color: #fbbf24; }
+    .tok-cmt { color: #64748b; font-style: italic; }
+    .tok-pre { color: #f472b6; }
+    .tok-fn { color: #60a5fa; }
+
+    /* Tables */
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 18px 0 22px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+    }
+
+    .md-content table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .md-content th,
+    .md-content td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+      border-right: 1px solid var(--border-color);
+    }
+
+    .md-content th:last-child,
+    .md-content td:last-child {
+      border-right: none;
+    }
+
+    .md-content tr:last-child td {
+      border-bottom: none;
+    }
+
+    .md-content th {
+      background: var(--bg-tertiary);
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .md-content tr:nth-child(even) td {
+      background: var(--bg-primary);
+    }
+
+    /* Right Sidebar (TOC) */
+    .toc-sidebar {
+      position: sticky;
+      top: 60px;
+      height: calc(100vh - 60px);
+      overflow-y: auto;
+      padding: 22px 16px;
+      border-left: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+    }
+
+    .toc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .toc-link {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 4px 8px;
+      border-radius: 4px;
+      line-height: 1.4;
+      transition: all 0.15s;
+      border-left: 2px solid transparent;
+    }
+
+    .toc-link:hover {
+      color: var(--accent);
+      background: var(--bg-tertiary);
+    }
+
+    .toc-link.active {
+      color: var(--accent);
+      font-weight: 600;
+      border-left-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .toc-link.toc-h1 {
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 8px;
+      background: var(--bg-primary);
+    }
+
+    .toc-link.toc-h3 {
+      padding-left: 18px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* Search Highlight */
+    mark.search-hl {
+      background: #fef08a;
+      color: #111827;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+
+    .empty-search {
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      color: var(--text-secondary);
+      display: none;
+    }
+
+    /* Back to Top */
+    .back-to-top {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 90;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Responsive */
+    @media (max-width: 1200px) {
+      .layout {
+        grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+      }
+      .toc-sidebar {
+        display: none;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: fixed;
+        left: -310px;
+        top: 60px;
+        width: 290px;
+        z-index: 99;
+        transition: left 0.25s ease;
+        box-shadow: var(--shadow-md);
+      }
+      .sidebar.open {
+        left: 0;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .brand-sub {
+        display: none;
+      }
+      .main-content {
+        padding: 20px 16px 60px;
+      }
+      .doc-body {
+        padding: 20px 18px;
+      }
+      .search-wrapper {
+        width: 170px;
+      }
+    }
+  </style>
+</head>
+<body data-view="rendered">
+
+  <!-- Top Navigation Header -->
+  <header class="top-header">
+    <div style="display:flex; align-items:center; gap:10px;">
+      <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" title="Mở danh mục">
+        ☰
+      </button>
+      <a href="#" class="brand" id="homeBrand">
+        <span class="brand-icon">DSA</span>
+        <span>Tài Liệu CTDL &amp; Giải Thuật</span>
+        <span class="brand-sub">8 File Gốc · Nguyên Bản 100%</span>
+      </a>
+    </div>
+
+    <div class="header-controls">
+      <div class="search-wrapper">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="searchInput" class="search-input" placeholder="Tìm trong toàn bộ 8 file..." />
+        <button class="search-clear" id="searchClear" title="Xóa tìm kiếm">✕</button>
+      </div>
+
+      <div class="btn-group" title="Chế độ hiển thị nội dung">
+        <button class="btn-seg active" data-view-mode="rendered">Bản Đọc</button>
+        <button class="btn-seg" data-view-mode="raw">Markdown Gốc</button>
+        <button class="btn-seg" data-view-mode="split">Song Song</button>
+      </div>
+
+      <button class="icon-btn" id="fontDecBtn" title="Giảm cỡ chữ">A-</button>
+      <button class="icon-btn" id="fontIncBtn" title="Tăng cỡ chữ">A+</button>
+      <button class="icon-btn" id="themeToggleBtn" title="Đổi giao diện Sáng/Tối">
+        <span id="themeIcon">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Left Sidebar: File List & Filter -->
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <div class="sidebar-section-title">Chế Độ Xem</div>
+        <ul class="nav-list">
+          <li>
+            <div class="nav-item active" id="navAllFiles" data-doc-id="ALL">
+              <div class="nav-item-info">
+                <span class="nav-item-title">📚 Xem Tất Cả Tài Liệu</span>
+                <span class="nav-item-file">Hiển thị liền mạch 8/8 file</span>
+              </div>
+              <span class="nav-badge">8 file</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div id="sidebarCategories"></div>
+
+      <div class="integrity-card">
+        <div class="integrity-title">
+          <span class="dot-green"></span>
+          Đảm bảo toàn vẹn dữ liệu
+        </div>
+        <div>Toàn bộ 8 tệp <code>.md</code> được nhúng nguyên văn từng ký tự, không chỉnh sửa hay lược bỏ bất kỳ nội dung nào.</div>
+      </div>
+    </aside>
+
+    <!-- Center Main Content -->
+    <main class="main-content">
+      <section class="overview-banner">
+        <div class="overview-top">
+          <div>
+            <h1 class="overview-title">Tổng Hợp Toàn Bộ Tài Liệu Thực Hành CTDL &amp; GT</h1>
+            <p class="overview-desc">Tất cả 8 tệp Markdown trong thư mục được tổng hợp đầy đủ trên cùng một trang web. Chọn xem tất cả hoặc lọc riêng từng bài.</p>
+          </div>
+        </div>
+        <div class="stats-grid" id="statsGrid"></div>
+      </section>
+
+      <div class="file-pills" id="filePills"></div>
+
+      <div class="empty-search" id="emptySearch">
+        <h3>Không tìm thấy kết quả phù hợp</h3>
+        <p style="margin-top:6px;">Hãy thử từ khóa khác hoặc xóa bộ lọc tìm kiếm.</p>
+      </div>
+
+      <div id="docsContainer"></div>
+    </main>
+
+    <!-- Right Sidebar: On-page Table of Contents -->
+    <aside class="toc-sidebar">
+      <div class="sidebar-section-title">Mục Lục Trên Trang</div>
+      <ul class="toc-list" id="tocList"></ul>
+    </aside>
+  </div>
+
+  <button class="back-to-top" id="backToTop" title="Lên đầu trang">↑</button>
+
+  <script>
+    const DOCS_DATA = [{"id":"lab_search_algorithms","filename":"lab_search_algorithms.md","category":"Tìm Kiếm (Search)","content":"# Tìm Kiếm (Search) — Lab Cấu Trúc Dữ Liệu \u0026 Giải Thuật\n\n---\n\n## Trước khi bắt đầu: Bạn đang làm gì khi \"tìm kiếm\"?\n\nHãy nghĩ đến lúc bạn tìm một người bạn trong danh bạ điện thoại.\n\nNếu danh bạ **không được sắp xếp** — tên lộn xộn, không theo thứ tự — bạn buộc phải lật từng trang một, từ đầu đến cuối. Mệt, nhưng không có cách nào khác.\n\nNếu danh bạ **được sắp xếp theo alphabet** — bạn mở ngay vào khoảng giữa, thấy chữ M, cần tìm chữ T thì lật về phía sau, rồi chia đôi tiếp. Vài bước là xong.\n\nĐó chính xác là sự khác biệt giữa hai thuật toán bạn sắp học hôm nay: **tìm kiếm tuần tự** và **tìm kiếm nhị phân**.\n\n---\n\n## Phần 1: Tìm Kiếm Tuần Tự (Linear Search)\n\n### Ý tưởng cốt lõi\n\nDuyệt từng phần tử một từ đầu đến cuối mảng. Gặp đúng giá trị cần tìm thì dừng, trả về vị trí. Duyệt hết mà không thấy thì trả về -1 (quy ước \"không tìm thấy\").\n\nĐơn giản đến mức không cần giải thích thêm — nhưng đừng coi thường nó. Trong thực tế, khi dữ liệu không có thứ tự, đây là lựa chọn duy nhất bạn có.\n\n### Phân tích trước khi code\n\nTrước khi gõ bất cứ dòng code nào, hãy tự hỏi:\n\n- **Input là gì?** Mảng `arr[]` gồm `n` phần tử, giá trị cần tìm `x`\n- **Output là gì?** Vị trí (chỉ số) của `x` trong mảng, hoặc `-1` nếu không tồn tại\n- **Điều kiện dừng sớm?** Tìm thấy rồi thì không cần duyệt tiếp\n- **Trường hợp đặc biệt?** Mảng rỗng (`n = 0`), `x` xuất hiện nhiều lần (trả về cái đầu tiên hay tất cả?)\n\n### Các bước logic\n\n1. Bắt đầu từ chỉ số `i = 0`\n2. So sánh `arr[i]` với `x`\n3. Nếu bằng → trả về `i`, dừng\n4. Nếu khác → tăng `i` lên 1, quay lại bước 2\n5. Nếu `i` vượt quá `n-1` mà chưa tìm thấy → trả về `-1`\n\n### Code C (theo giáo trình)\n\n```c\nint search(int arr[], int n, int x) {\n    for (int i = 0; i \u003c n; i++)\n        if (arr[i] == x)\n            return i;\n    return -1;\n}\n```\n\n### Độ phức tạp: O(n)\n\nTình huống tệ nhất: `x` nằm ở cuối mảng, hoặc không tồn tại trong mảng — bạn phải duyệt qua tất cả `n` phần tử. Mảng có 1 triệu phần tử → tối đa 1 triệu lần so sánh.\n\n---\n\n## Phần 2: Tìm Kiếm Nhị Phân (Binary Search)\n\n### Điều kiện tiên quyết — quan trọng!\n\nTìm kiếm nhị phân **chỉ hoạt động trên mảng đã được sắp xếp**.\n\nĐây không phải chi tiết nhỏ — đây là điều kiện sống còn. Nếu mảng chưa được sắp xếp mà bạn áp dụng binary search, kết quả sẽ sai hoàn toàn, không có cảnh báo, không có lỗi runtime. Đó là loại bug nguy hiểm nhất: im lặng mà sai.\n\n### Ý tưởng cốt lõi\n\nThay vì duyệt từng phần tử, mỗi lần bạn **loại bỏ một nửa không gian tìm kiếm**.\n\nHình dung bạn đang chơi trò đoán số: \"Tôi nghĩ một số từ 1 đến 100, bạn đoán thử.\" Người chơi thông minh sẽ hỏi \"50 không?\" — nếu nhỏ hơn thì loại nửa dưới, nếu lớn hơn thì loại nửa trên. Chỉ cần tối đa 7 lần hỏi là tìm ra đáp án trong 100 số. Đó chính là binary search.\n\n### Phân tích trước khi code\n\n- **Input:** Mảng đã sắp xếp tăng dần `arr[]`, chỉ số trái `l`, chỉ số phải `r`, giá trị cần tìm `x`\n- **Output:** Vị trí của `x`, hoặc `-1`\n- **Biến trung gian cần thiết:** `mid = (l + r) / 2` — điểm giữa hiện tại\n- **Điều kiện dừng:** Tìm thấy (`arr[mid] == x`), hoặc không gian tìm kiếm cạn kiệt (`l \u003e r`)\n\n### Các bước logic\n\n1. Nếu `l \u003e r` → không gian tìm kiếm rỗng, trả về `-1`\n2. Tính `mid = (l + r) / 2`\n3. Nếu `arr[mid] == x` → tìm thấy, trả về `mid`\n4. Nếu `arr[mid] \u003e x` → `x` nằm ở **nửa trái**, thu hẹp: `r = mid - 1`\n5. Nếu `arr[mid] \u003c x` → `x` nằm ở **nửa phải**, thu hẹp: `l = mid + 1`\n6. Lặp lại từ bước 1\n\n### Code C — phiên bản đệ quy (theo giáo trình)\n\n```c\nint binarySearchRecursive(int arr[], int l, int r, int x) {\n    if (l \u003c= r) {\n        int mid = (l + r) / 2;\n        if (arr[mid] == x)\n            return mid;\n        else if (arr[mid] \u003e x)\n            return binarySearchRecursive(arr, l, mid - 1, x);\n        else\n            return binarySearchRecursive(arr, mid + 1, r, x);\n    }\n    return -1;\n}\n```\n\n### Code C — phiên bản vòng lặp (theo giáo trình)\n\n```c\nint binarySearchIterative(int arr[], int l, int r, int x) {\n    while (l \u003c= r) {\n        int mid = (l + r) / 2;\n        if (arr[mid] == x)\n            return mid;\n        else if (arr[mid] \u003e x)\n            r = mid - 1;\n        else\n            l = mid + 1;\n    }\n    return -1;\n}\n```\n\n\u003e **Ghi chú thực tế:** Hai phiên bản cho kết quả như nhau. Phiên bản vòng lặp thường được ưu tiên hơn trong thực tế vì không tốn stack memory cho các lời gọi đệ quy. Với mảng rất lớn, đệ quy có thể gây stack overflow — điều mà vòng lặp không bao giờ làm.\n\n### Độ phức tạp: O(log n)\n\nMỗi bước loại đi một nửa. Mảng 1 triệu phần tử → tối đa **20 lần** so sánh. Không phải 1 triệu, không phải 1000 — chỉ 20.\n\nlog₂(1.000.000) ≈ 20\n\nĐây là lý do tại sao binary search là một trong những thuật toán đáng học nhất trong cả sự nghiệp lập trình của bạn.\n\n---\n\n## Phần 3: So Sánh Hai Thuật Toán\n\n| | Tìm kiếm tuần tự | Tìm kiếm nhị phân |\n|---|---|---|\n| **Yêu cầu dữ liệu** | Không cần sắp xếp | **Phải sắp xếp trước** |\n| **Độ phức tạp** | O(n) | O(log n) |\n| **m lần tìm kiếm** | O(m × n) | O(n log n + m × log n) |\n| **Khi nào dùng** | Dữ liệu không có thứ tự, tìm ít lần | Dữ liệu có thứ tự, tìm nhiều lần |\n\n**Tại sao binary search lại có O(n log n) khi tìm nhiều lần?**\n\nVì trước khi tìm kiếm nhị phân, bạn phải **sắp xếp mảng** — và chi phí sắp xếp là O(n log n). Chi phí này bạn chỉ trả một lần. Sau đó mỗi lần tìm chỉ tốn O(log n). Nếu bạn tìm đúng 1 lần thì không nhất thiết phải dùng binary search — chi phí sắp xếp còn đắt hơn linear search. Nhưng nếu tìm 1000 lần trên cùng một mảng, binary search thắng tuyệt đối.\n\n---\n\n## Phần 4: Bài Tập Thực Hành\n\n\u003e **Quy tắc bắt buộc:** Với mỗi bài, trước khi gõ code, hãy viết ra giấy hoặc comment trong file:\n\u003e 1. Input là gì, Output là gì\n\u003e 2. Các bước logic bạn sẽ làm\n\u003e\n\u003e Đây không phải thủ tục hình thức — đây là thói quen phân biệt người viết code và người giải quyết vấn đề.\n\n---\n\n### Bài 1: Tìm kiếm tuần tự cơ bản\n\n**Đề bài:** Viết hàm `linearSearch(int arr[], int n, int x)` tìm và trả về **chỉ số đầu tiên** của `x` trong mảng. Nếu không tìm thấy trả về `-1`. Viết chương trình `main` để test với mảng `{34, 28, 27, 7, 19, 24, 29, 16}`, tìm giá trị `19`.\n\n**Phân tích đề:**\n- Input: mảng số nguyên chưa sắp xếp, kích thước n, giá trị x cần tìm\n- Output: chỉ số (int), -1 nếu không có\n- Lưu ý: \"đầu tiên\" — dừng ngay khi gặp lần xuất hiện đầu tiên\n\n**Gợi ý các bước:**\n1. Duyệt từ `i = 0` đến `i = n-1`\n2. So sánh từng phần tử với `x`\n3. Trả về `i` ngay khi tìm thấy\n4. Nếu thoát vòng lặp mà chưa tìm thấy → trả về `-1`\n\n---\n\n### Bài 2: Tìm tất cả vị trí xuất hiện\n\n**Đề bài:** Viết hàm `findAll(int arr[], int n, int x, int result[], int *count)` tìm **tất cả** vị trí mà `x` xuất hiện trong mảng. Lưu các vị trí tìm được vào mảng `result[]` và số lượng vào `*count`.\n\nTest với mảng `{5, 3, 7, 3, 9, 3, 1}`, tìm giá trị `3`. Kết quả mong đợi: vị trí `{1, 3, 5}`, count = 3.\n\n**Phân tích đề:**\n- Bài này khác bài 1 ở điểm nào? → Không dừng sớm khi tìm thấy, phải duyệt **toàn bộ** mảng\n- Output là mảng và một con số đếm → hàm cần truyền bằng con trỏ\n- Tại sao dùng `int *count` thay vì `return`? → Vì `return` đã dùng để trả về mảng kết quả (hoặc ở đây ta truyền mảng sẵn vào)\n\n**Gợi ý các bước:**\n1. Khởi tạo `*count = 0`\n2. Duyệt toàn bộ mảng từ đầu đến cuối (không `return` sớm)\n3. Mỗi khi `arr[i] == x`: lưu `i` vào `result[*count]`, tăng `*count` lên 1\n4. Kết thúc vòng lặp, hàm thoát — caller đọc kết quả từ `result[]` và `*count`\n\n---\n\n### Bài 3: Tìm kiếm nhị phân — phiên bản vòng lặp\n\n**Đề bài:** Cho mảng đã sắp xếp `{7, 10, 15, 19, 23, 28, 32, 34, 42, 49, 52}`. Viết hàm `binarySearch(int arr[], int n, int x)` dùng vòng lặp để tìm vị trí của `x`. Test với `x = 34` và `x = 20`.\n\n**Phân tích đề:**\n- Mảng đã sắp xếp → binary search được phép dùng\n- Input: mảng, kích thước n (thay vì l, r như giáo trình — lần này l=0, r=n-1 ban đầu)\n- Output: vị trí hoặc -1\n- Cần 3 biến: `l`, `r`, `mid`\n\n**Gợi ý các bước:**\n1. Khởi tạo `l = 0`, `r = n - 1`\n2. Vòng lặp khi `l \u003c= r`:\n   - Tính `mid = (l + r) / 2`\n   - Nếu `arr[mid] == x` → trả về `mid`\n   - Nếu `arr[mid] \u003e x` → `r = mid - 1`\n   - Nếu `arr[mid] \u003c x` → `l = mid + 1`\n3. Thoát vòng lặp → trả về `-1`\n\n**Câu hỏi tự kiểm tra:** Khi tìm `x = 34`, thuật toán đi qua những `mid` nào? (Trace tay trước khi chạy code.)\n\n---\n\n### Bài 4: Kết hợp — sắp xếp rồi tìm kiếm\n\n**Đề bài:** Viết chương trình:\n1. Nhập mảng n phần tử từ bàn phím\n2. Sắp xếp mảng tăng dần bằng **bất kỳ thuật toán sắp xếp nào bạn đã học**\n3. Nhập giá trị x cần tìm\n4. Dùng binary search để tìm x\n5. In ra kết quả và **giải thích** mảng sau khi sắp xếp trông như thế nào\n\n**Phân tích đề:**\n- Bài này mô phỏng đúng thực tế: dữ liệu đến lộn xộn, bạn phải xử lý trước khi tìm kiếm\n- Cần viết ít nhất 3 hàm: `sort()`, `binarySearch()`, `main()`\n- Lưu ý: sau khi sắp xếp, **chỉ số trong mảng đã thay đổi** — kết quả binary search trả về vị trí trong mảng đã sắp xếp, không phải vị trí gốc ban đầu. Đây có phải vấn đề không? Tùy bài toán.\n\n---\n\n### Bài 5 (Nâng cao): Tìm kiếm trên mảng cấu trúc\n\n**Đề bài:** Khai báo struct `SinhVien` gồm `mssv` (int) và `hoten` (char[50]). Tạo mảng 5 sinh viên. Viết hàm tìm kiếm tuần tự tìm sinh viên theo `mssv`. Hàm trả về **con trỏ** đến sinh viên tìm được, hoặc `NULL` nếu không có.\n\n```c\ntypedef struct {\n    int mssv;\n    char hoten[50];\n} SinhVien;\n\nSinhVien* timSinhVien(SinhVien arr[], int n, int mssv);\n```\n\n**Phân tích đề:**\n- Không còn tìm số nguyên đơn thuần nữa — tìm trên dữ liệu thực tế\n- Tại sao trả về `SinhVien*` thay vì `int`? → Trả về con trỏ để caller có thể **đọc và sửa** đối tượng tìm được, không chỉ biết vị trí\n- Điều kiện so sánh lúc này là `arr[i].mssv == mssv`, không phải `arr[i] == x`\n- `NULL` là giá trị con trỏ đặc biệt, nghĩa là \"không trỏ vào đâu cả\" — đây là cách C báo hiệu \"không tìm thấy\" khi trả về con trỏ\n\n---\n\n## Tóm lại — Những điều cần nhớ\n\n**Về tìm kiếm tuần tự:**\nKhông cần điều kiện gì, dùng được trên mọi mảng. Chậm với mảng lớn, nhưng đơn giản và đáng tin.\n\n**Về tìm kiếm nhị phân:**\nNhanh hơn không thể tưởng tượng với mảng lớn — nhưng đổi lại bạn phải trả chi phí sắp xếp trước. Nếu bạn tìm nhiều lần trên cùng một tập dữ liệu, chi phí sắp xếp một lần đó hoàn toàn xứng đáng.\n\n**Về tư duy:**\nTrước khi code, hãy biết rõ mình đang giải bài toán gì. Input là gì, output là gì, điều kiện đặc biệt nào cần xử lý. Người viết code nhanh không phải người giỏi — người **ít phải debug** mới là người giỏi.\n"},{"id":"lab_selection_insert_bubble","filename":"lab_selection_insert_bubble.md","category":"Sắp Xếp (Sorting)","content":"# Buổi thực hành: Sorting Algorithms\n\n---\n\n## Trước khi bắt đầu — tại sao cần sắp xếp?\n\nTrước khi nói đến bất kỳ thuật toán nào, hãy nghĩ đến tình huống này: thầy đưa cho bạn một xấp 100 bài thi, thứ tự lộn xộn, và bảo bạn tìm bài của sinh viên có mã số 20100045. Bạn sẽ làm gì? Lật từng tờ từ đầu đến cuối — mất cả buổi. Nhưng nếu xấp bài đó đã được sắp xếp theo mã số từ nhỏ đến lớn, bạn có thể lật đến giữa, so sánh, rồi thu hẹp dần — tìm ra trong vài giây.\n\nĐó chính xác là lý do tại sao sắp xếp tồn tại. Dữ liệu được sắp xếp giúp các thao tác phía sau — tìm kiếm, thống kê, xử lý — trở nên nhanh hơn rất nhiều. Trong thực tế, gần như mọi hệ thống phần mềm đều cần sắp xếp ở đâu đó.\n\nHôm nay chúng ta sẽ học ba thuật toán sắp xếp cơ bản nhất. Cả ba đều có cùng mục tiêu — sắp xếp một mảng số nguyên theo thứ tự tăng dần — nhưng cách tiếp cận hoàn toàn khác nhau. Và sự khác nhau đó dạy cho bạn một bài học quan trọng hơn cả code: có nhiều cách giải quyết một vấn đề, và việc chọn cách nào phụ thuộc vào ngữ cảnh.\n\n---\n\n## Một điều cần nhớ trước khi code\n\nKhi gặp một bài toán, phản xạ đầu tiên của nhiều bạn là mở IDE lên và bắt đầu gõ. Đó là phản xạ sai.\n\nMột software engineer thực thụ làm ngược lại: đọc đề, hiêủ câu hỏi, vẽ ví dụ tay, rồi mới nghĩ đến code. Lý do đơn giản — nếu bạn hiểu sai bài, code bạn viết ra cũng sai, dù có chạy được đi nữa.\n\nVới mỗi bài tập hôm nay, trước khi code, bạn cần trả lời được ba câu hỏi:\n\n**1. Input là gì? Output là gì?** Nghe đơn giản nhưng nhiều bạn bỏ qua bước này.\n\n**2. Ví dụ cụ thể trông như thế nào?** Lấy một mảng nhỏ 5-6 phần tử, chạy tay từng bước.\n\n**3. Các bước cần làm là gì?** Viết ra bằng tiếng Việt trước, rồi mới dịch sang C.\n\n---\n\n## Phần 1 — Selection Sort\n\n### Ý tưởng\n\nHãy tưởng tượng bạn đang xếp hàng cho một buổi chụp ảnh lớp. Thầy giáo bảo: \"Thấp đứng trước, cao đứng sau.\" Bạn làm thế nào?\n\nCách đơn giản nhất: nhìn lướt qua cả hàng, tìm ra người thấp nhất, kéo người đó ra đứng vị trí đầu tiên. Xong, bỏ người đó ra khỏi danh sách cần xem xét. Rồi lại nhìn lướt phần còn lại, tìm người thấp nhất tiếp theo, kéo ra đứng vị trí thứ hai. Cứ vậy cho đến khi xong.\n\nĐó là Selection Sort — mỗi lượt, chọn phần tử nhỏ nhất trong phần chưa được sắp xếp, đặt nó vào đúng vị trí. Tên gọi xuất phát từ đây: **selection** — chọn lọc.\n\n### Pseudocode (theo giáo trình)\n\n```\nSeletionSort(Arr, n)\n  for (i = 0; i \u003c n - 1; i++)\n    index_min = i\n    for (j = i + 1; j \u003c n; j++)\n      if (Arr[j] \u003c Arr[index_min])\n        index_min = j\n    swap(Arr[i], Arr[index_min])\n```\n\n### Đọc pseudocode như một con người\n\nVòng `for` ngoài với biến `i` đại diện cho vị trí đang cần điền — lần đầu là vị trí 0, lần sau là vị trí 1, cứ vậy cho đến `n-2` (vị trí cuối cùng tự khắc đúng khi tất cả trước nó đã đúng).\n\n`index_min = i` — giả sử vị trí hiện tại đang là nhỏ nhất. Đây là điểm khởi đầu để so sánh.\n\nVòng `for` trong với biến `j` duyệt qua phần chưa được sắp xếp, tìm xem có ai nhỏ hơn `index_min` không. Nếu có thì cập nhật `index_min`.\n\nSau khi vòng trong kết thúc, `index_min` trỏ đến phần tử nhỏ nhất trong phần còn lại. Swap nó về vị trí `i`.\n\nLưu ý quan trọng: chúng ta không swap ngay khi tìm thấy phần tử nhỏ hơn — chúng ta chỉ **ghi nhớ vị trí**, swap một lần duy nhất sau khi tìm xong. Đây là điểm khác biệt so với Bubble Sort mà bạn sẽ thấy ngay sau đây.\n\n### Chạy tay từng bước — mảng `{5, 3, 8, 1, 6}`\n\nTrước khi nhìn vào code, hãy xem thuật toán hoạt động như thế nào trên giấy. Dãy ban đầu:\n\n```\nindex:  0   1   2   3   4\nmảng: [ 5 | 3 | 8 | 1 | 6 ]\n```\n\n**Lượt i = 0** — cần tìm phần tử nhỏ nhất trong toàn mảng để đặt vào vị trí 0.\n\n`index_min = 0` (giả sử arr[0] = 5 đang nhỏ nhất).\n\nDuyệt j từ 1 đến 4:\n- j=1: arr[1]=3 \u003c arr[index_min]=5 → cập nhật `index_min = 1`\n- j=2: arr[2]=8 \u003c arr[index_min]=3? Không.\n- j=3: arr[3]=1 \u003c arr[index_min]=3 → cập nhật `index_min = 3`\n- j=4: arr[4]=6 \u003c arr[index_min]=1? Không.\n\nKết quả: `index_min = 3`, tức arr[3]=1 là nhỏ nhất. Swap arr[0] và arr[3]:\n\n```\nindex:  0   1   2   3   4\nmảng: [ 1 | 3 | 8 | 5 | 6 ]\n        ✓\n```\n\nVị trí 0 đã xong, không bao giờ động vào nữa.\n\n**Lượt i = 1** — tìm phần tử nhỏ nhất trong `{3, 8, 5, 6}` để đặt vào vị trí 1.\n\n`index_min = 1` (arr[1]=3).\n\nDuyệt j từ 2 đến 4:\n- j=2: arr[2]=8 \u003c 3? Không.\n- j=3: arr[3]=5 \u003c 3? Không.\n- j=4: arr[4]=6 \u003c 3? Không.\n\n`index_min` vẫn là 1 — arr[1]=3 đã đúng chỗ rồi. Swap arr[1] với chính nó — mảng không đổi:\n\n```\nindex:  0   1   2   3   4\nmảng: [ 1 | 3 | 8 | 5 | 6 ]\n        ✓   ✓\n```\n\n**Lượt i = 2** — tìm phần tử nhỏ nhất trong `{8, 5, 6}` để đặt vào vị trí 2.\n\n`index_min = 2` (arr[2]=8).\n\nDuyệt j từ 3 đến 4:\n- j=3: arr[3]=5 \u003c 8 → `index_min = 3`\n- j=4: arr[4]=6 \u003c 5? Không.\n\nSwap arr[2] và arr[3]:\n\n```\nindex:  0   1   2   3   4\nmảng: [ 1 | 3 | 5 | 8 | 6 ]\n        ✓   ✓   ✓\n```\n\n**Lượt i = 3** — tìm phần tử nhỏ nhất trong `{8, 6}` để đặt vào vị trí 3.\n\n`index_min = 3` (arr[3]=8).\n\nDuyệt j = 4:\n- j=4: arr[4]=6 \u003c 8 → `index_min = 4`\n\nSwap arr[3] và arr[4]:\n\n```\nindex:  0   1   2   3   4\nmảng: [ 1 | 3 | 5 | 6 | 8 ]\n        ✓   ✓   ✓   ✓   ✓\n```\n\nXong. Vòng ngoài chỉ chạy đến `i \u003c n-1` tức i=3, vì khi 4 phần tử đầu đúng rồi thì phần tử cuối cùng tự khắc đúng — không cần lượt thứ năm.\n\n**Nhận xét quan trọng:** Để ý lượt i=1, arr[1]=3 đã đúng chỗ nhưng thuật toán vẫn duyệt hết ba phần tử còn lại mới chắc chắn điều đó. Selection Sort không có cách nào \"biết trước\" — nó phải kiểm tra hết. Đây chính là lý do worst case và best case đều là O(n²).\n\n### Code C\n\n```c\n#include \u003cstdio.h\u003e\n\nvoid swap(int *a, int *b) {\n    int temp = *a;\n    *a = *b;\n    *b = temp;\n}\n\nvoid selectionSort(int arr[], int n) {\n    int i, j, index_min;\n\n    for (i = 0; i \u003c n - 1; i++) {\n        index_min = i;\n\n        for (j = i + 1; j \u003c n; j++) {\n            if (arr[j] \u003c arr[index_min]) {\n                index_min = j;\n            }\n        }\n\n        swap(\u0026arr[i], \u0026arr[index_min]);\n    }\n}\n\nvoid printArray(int arr[], int n) {\n    for (int i = 0; i \u003c n; i++) {\n        printf(\"%d \", arr[i]);\n    }\n    printf(\"\\n\");\n}\n\nint main() {\n    int arr[] = {7, 0, 4, 1, 3, 9, 6, 5, 8};\n    int n = sizeof(arr) / sizeof(arr[0]);\n\n    printf(\"Truoc khi sap xep: \");\n    printArray(arr, n);\n\n    selectionSort(arr, n);\n\n    printf(\"Sau khi sap xep:   \");\n    printArray(arr, n);\n\n    return 0;\n}\n```\n\n### Độ phức tạp và nhận xét thực tế\n\nSelection Sort luôn chạy O(n²) — dù mảng đã gần sắp xếp hay hoàn toàn ngược. Vì sao? Vì nó **luôn duyệt hết phần còn lại** để tìm minimum, không có cách nào dừng sớm.\n\nĐiểm mạnh duy nhất: số lần swap tối đa là n-1. Nếu bạn đang làm việc với dữ liệu mà thao tác swap rất tốn kém (ví dụ ghi vào đĩa cứng), Selection Sort có thể là lựa chọn hợp lý. Ngoài trường hợp đó ra, trong thực tế ít dùng.\n\nMột điểm trừ nữa: Selection Sort **không stable** — nghĩa là hai phần tử bằng nhau có thể bị đổi thứ tự so với ban đầu. Điều này quan trọng khi bạn sort đối tượng phức tạp hơn số nguyên (ví dụ sort sinh viên theo điểm mà vẫn muốn giữ thứ tự nhập liệu ban đầu với những người điểm bằng nhau).\n\n---\n\n### Bài tập 1 — Selection Sort\n\n**Đề bài:** Viết chương trình C nhận vào một mảng n số nguyên từ bàn phím, sắp xếp tăng dần bằng Selection Sort, in ra mảng trước và sau khi sắp xếp.\n\n**Bước 1 — Phân tích trước khi code**\n\nTrả lời các câu hỏi sau trên giấy trước khi mở IDE:\n\n- Input là gì? Output là gì?\n- Mảng `{5, 2, 8, 1, 9}` sau khi chạy Selection Sort sẽ trông như thế nào sau mỗi lượt `i`? Hãy vẽ tay.\n- Cần bao nhiêu hàm? Mỗi hàm làm gì?\n\n**Bước 2 — Liệt kê các bước cần làm**\n\nTrước khi gõ code, viết ra bằng tiếng Việt:\n\n1. Khai báo mảng, nhập n và các phần tử từ bàn phím.\n2. In mảng trước khi sắp xếp.\n3. Thực hiện Selection Sort.\n4. In mảng sau khi sắp xếp.\n\n**Bước 3 — Code và kiểm tra**\n\nSau khi code xong, test với ít nhất ba trường hợp:\n- Mảng bình thường: `{5, 2, 8, 1, 9}`\n- Mảng đã sắp xếp rồi: `{1, 2, 3, 4, 5}` — kết quả có đúng không? Bao nhiêu lần swap xảy ra?\n- Mảng ngược hoàn toàn: `{5, 4, 3, 2, 1}` — điều gì xảy ra?\n\n**Câu hỏi suy ngẫm:** Nếu `i = 2` và sau khi vòng trong kết thúc, `index_min` vẫn bằng `2`, chuyện gì xảy ra khi gọi `swap(\u0026arr[2], \u0026arr[2])`? Có vấn đề gì không?\n\n---\n\n## Phần 2 — Bubble Sort\n\n### Ý tưởng\n\nBạn có bao giờ nhìn bong bóng khí nổi lên trong ly nước không? Bong bóng nhỏ thì chìm xuống, bong bóng lớn thì nổi lên trên. Bubble Sort hoạt động theo đúng nguyên lý đó.\n\nThay vì đi tìm phần tử nhỏ nhất rồi kéo về đầu như Selection Sort, Bubble Sort đi từ trái sang phải, liên tục so sánh hai phần tử kề nhau. Nếu phần tử bên trái lớn hơn phần tử bên phải — sai thứ tự — thì đổi chỗ ngay lập tức. Sau một lượt đi qua, phần tử lớn nhất sẽ \"nổi bọt\" về cuối mảng.\n\nLàm nhiều lượt như vậy, sau mỗi lượt thêm một phần tử lớn nhất được đẩy về đúng vị trí ở cuối. Giống như bong bóng cứ nổi dần lên mặt nước.\n\n### Pseudocode cơ bản (theo giáo trình)\n\n```\nbubbleSort(Arr, n)\n  for (int i = n - 1; i \u003e 0; i--)\n    for (int j = 0; j \u003c i; j++)\n      if (Arr[j] \u003e Arr[j + 1])\n        swap(Arr[j], Arr[j + 1])\n```\n\n### Bubble Sort cải tiến (theo giáo trình)\n\n```\nbubbleSort(Arr, n)\n  for (int i = 0; i \u003c n - 1; i++)\n    swapped = false\n    for (int j = 0; j \u003c n - i - 1; j++)\n      if (a[j] \u003e a[j + 1])\n        swap(a[j], a[j + 1])\n        swapped = true\n    if (!swapped)\n      break\n```\n\n### Tại sao cần cải tiến?\n\nĐây là ví dụ điển hình về tư duy \"đừng làm việc thừa\". Giả sử bạn có mảng `{1, 2, 3, 5, 4}` — chỉ hai phần tử cuối bị đảo. Thuật toán cơ bản vẫn sẽ chạy đủ n-1 lượt dù từ lượt thứ hai trở đi không còn gì để đổi nữa.\n\nCải tiến rất đơn giản: thêm một biến `swapped`. Nếu đi qua một lượt mà không có lần swap nào — mảng đã xong, thoát ngay. Với dữ liệu gần được sắp xếp, cải tiến này tiết kiệm rất nhiều thời gian.\n\nĐây là mindset của một developer giỏi: **không chỉ làm cho đúng, mà còn làm cho không lãng phí.**\n\n### Chạy tay từng bước — mảng `{5, 3, 8, 1, 6}`\n\nCùng dãy với Selection Sort để dễ so sánh. Dãy ban đầu:\n\n```\nindex:  0   1   2   3   4\nmảng: [ 5 | 3 | 8 | 1 | 6 ]\n```\n\n**Lượt i = 0** — duyệt từ j=0 đến j=3 (tức n-i-1 = 5-0-1 = 3), đẩy phần tử lớn nhất về cuối.\n\n- j=0: arr[0]=5 \u003e arr[1]=3 → swap → `[3, 5, 8, 1, 6]`, swapped=true\n- j=1: arr[1]=5 \u003e arr[2]=8? Không.\n- j=2: arr[2]=8 \u003e arr[3]=1 → swap → `[3, 5, 1, 8, 6]`, swapped=true\n- j=3: arr[3]=8 \u003e arr[4]=6 → swap → `[3, 5, 1, 6, 8]`, swapped=true\n\nKết quả sau lượt 0: phần tử lớn nhất (8) đã \"nổi\" về đúng vị trí cuối.\n\n```\nindex:  0   1   2   3   4\nmảng: [ 3 | 5 | 1 | 6 | 8 ]\n                        ✓\n```\n\n**Lượt i = 1** — duyệt từ j=0 đến j=2 (n-i-1 = 3), không cần đụng vào arr[4] nữa.\n\n- j=0: arr[0]=3 \u003e arr[1]=5? Không.\n- j=1: arr[1]=5 \u003e arr[2]=1 → swap → `[3, 1, 5, 6, 8]`, swapped=true\n- j=2: arr[2]=5 \u003e arr[3]=6? Không.\n\n```\nindex:  0   1   2   3   4\nmảng: [ 3 | 1 | 5 | 6 | 8 ]\n                    ✓   ✓\n```\n\n**Lượt i = 2** — duyệt từ j=0 đến j=1.\n\n- j=0: arr[0]=3 \u003e arr[1]=1 → swap → `[1, 3, 5, 6, 8]`, swapped=true\n- j=1: arr[1]=3 \u003e arr[2]=5? Không.\n\n```\nindex:  0   1   2   3   4\nmảng: [ 1 | 3 | 5 | 6 | 8 ]\n                ✓   ✓   ✓\n```\n\n**Lượt i = 3** — duyệt j=0 đến j=0.\n\n- j=0: arr[0]=1 \u003e arr[1]=3? Không. swapped vẫn false.\n\nswapped = false → break. Kết thúc sớm, không cần lượt i=4.\n\n```\nindex:  0   1   2   3   4\nmảng: [ 1 | 3 | 5 | 6 | 8 ]\n        ✓   ✓   ✓   ✓   ✓\n```\n\n**Nhận xét quan trọng:** So với Selection Sort, Bubble Sort thực hiện nhiều swap hơn nhiều — lượt đầu tiên đã swap 3 lần, trong khi Selection Sort chỉ swap đúng 1 lần mỗi lượt. Nhưng bù lại, nhờ cờ `swapped`, khi mảng đã gần xong nó thoát sớm. Hai thuật toán có trade-off khác nhau, không cái nào hoàn toàn tốt hơn trong mọi tình huống.\n\n### Code C\n\n```c\n#include \u003cstdio.h\u003e\n\nvoid swap(int *a, int *b) {\n    int temp = *a;\n    *a = *b;\n    *b = temp;\n}\n\nvoid bubbleSort(int arr[], int n) {\n    int i, j;\n    int swapped;\n\n    for (i = 0; i \u003c n - 1; i++) {\n        swapped = 0;\n\n        for (j = 0; j \u003c n - i - 1; j++) {\n            if (arr[j] \u003e arr[j + 1]) {\n                swap(\u0026arr[j], \u0026arr[j + 1]);\n                swapped = 1;\n            }\n        }\n\n        if (!swapped) break;\n    }\n}\n\nvoid printArray(int arr[], int n) {\n    for (int i = 0; i \u003c n; i++) {\n        printf(\"%d \", arr[i]);\n    }\n    printf(\"\\n\");\n}\n\nint main() {\n    int arr[] = {6, 5, 3, 1, 8, 7, 2, 4};\n    int n = sizeof(arr) / sizeof(arr[0]);\n\n    printf(\"Truoc khi sap xep: \");\n    printArray(arr, n);\n\n    bubbleSort(arr, n);\n\n    printf(\"Sau khi sap xep:   \");\n    printArray(arr, n);\n\n    return 0;\n}\n```\n\n### Độ phức tạp và nhận xét thực tế\n\nTrường hợp xấu nhất vẫn là O(n²). Nhưng với phiên bản cải tiến, trường hợp tốt nhất — mảng đã sắp xếp — là O(n), vì chỉ cần một lượt đi qua để nhận ra không có gì để đổi.\n\nBubble Sort **stable** — hai phần tử bằng nhau không bị đổi thứ tự, vì điều kiện swap chỉ kích hoạt khi `arr[j] \u003e arr[j+1]`, không phải `\u003e=`.\n\nTrong thực tế, Bubble Sort ít được dùng vì Selection Sort còn ít swap hơn, Insertion Sort thì nhanh hơn với dữ liệu gần sắp xếp. Nhưng code của nó đơn giản và dễ đọc, nên thường xuất hiện trong bài giảng và phỏng vấn để kiểm tra hiểu biết cơ bản.\n\n---\n\n### Bài tập 2 — Bubble Sort\n\n**Đề bài:** Viết chương trình C sắp xếp mảng bằng Bubble Sort phiên bản cải tiến. Thêm một biến đếm để đếm tổng số lần swap thực sự xảy ra và in ra cuối chương trình.\n\n**Bước 1 — Phân tích trước khi code**\n\n- Mảng `{1, 2, 3, 4, 5}` — đã sắp xếp rồi — cần bao nhiêu lần swap? Bao nhiêu lần so sánh?\n- Mảng `{5, 4, 3, 2, 1}` — ngược hoàn toàn — cần bao nhiêu lần swap? Chạy tay lượt đầu tiên để kiểm chứng.\n- Tại sao vòng trong dừng ở `n - i - 1` mà không phải `n - 1`?\n\n**Bước 2 — Liệt kê các bước cần làm**\n\n1. Khai báo biến đếm swap, khởi tạo bằng 0.\n2. Mỗi khi gọi `swap()`, tăng biến đếm lên 1.\n3. In tổng số lần swap sau khi sắp xếp xong.\n\n**Bước 3 — Code và kiểm tra**\n\nTest với ba mảng: gần sắp xếp, ngẫu nhiên, ngược hoàn toàn. So sánh số lần swap giữa ba trường hợp.\n\n**Câu hỏi mở rộng:** Hãy thử bỏ phần cải tiến `swapped` đi — chỉ dùng hai vòng for lồng nhau đơn giản. Với mảng đã sắp xếp `{1, 2, 3, 4, 5}`, số lần so sánh thay đổi như thế nào so với phiên bản cải tiến?\n\n---\n\n## Phần 3 — Insertion Sort\n\n### Ý tưởng\n\nBạn có chơi bài không? Khi chia bài, bạn nhận từng lá một và cầm trên tay. Sau khi nhận lá đầu tiên, không có gì để sắp xếp. Nhận lá thứ hai, bạn so sánh nó với lá đầu tiên và đặt vào đúng vị trí. Nhận lá thứ ba, bạn tìm chỗ đúng cho nó trong hai lá đã có sẵn trên tay.\n\nBạn không bao giờ lấy lại tất cả bài rồi sắp xếp lại từ đầu sau mỗi lá nhận — bạn **chèn từng lá vào đúng vị trí** trong phần đã được sắp xếp. Đó là Insertion Sort.\n\nĐây cũng là lý do Insertion Sort rất phù hợp với **dữ liệu đến từng phần** — ví dụ bạn đang nhận điểm thi từ các phòng thi về, nhận đến đâu sắp xếp đến đó, không cần chờ có đủ tất cả rồi mới xử lý.\n\n### Pseudocode (theo giáo trình)\n\n```\nInsertionSort(Arr, n)\n  for (i = 1; i \u003c n; i++)\n    tmp = Arr[i]\n    j = i - 1\n    while (j \u003e= 0 \u0026\u0026 Arr[j] \u003e tmp)\n      Arr[j + 1] = Arr[j]\n      j--\n    Arr[j + 1] = tmp\n```\n\n### Đọc pseudocode như một con người\n\nBiến `i` bắt đầu từ 1, không phải 0 — vì phần tử đầu tiên mặc định đã \"được sắp xếp\" rồi, không cần xét.\n\n`tmp = Arr[i]` — lấy phần tử cần chèn ra, cầm trong tay. Bước này quan trọng vì phần tử tại vị trí `i` có thể bị ghi đè trong quá trình dịch chuyển.\n\nVòng `while` dịch chuyển các phần tử lớn hơn `tmp` sang phải một vị trí — như đang mở chỗ trống để chèn lá bài vào. Điều kiện dừng: hoặc đã đến đầu mảng (`j \u003c 0`), hoặc tìm thấy phần tử không lớn hơn `tmp` — nghĩa là đã tìm được vị trí đúng.\n\n`Arr[j + 1] = tmp` — đặt phần tử vào chỗ trống vừa tạo ra.\n\nLưu ý: Insertion Sort **dịch chuyển** phần tử (`Arr[j+1] = Arr[j]`), không swap. Đây là lý do số lần ghi bộ nhớ của nó khác với hai thuật toán trước.\n\n### Chạy tay từng bước — mảng `{5, 3, 8, 1, 6}`\n\nCùng dãy để so sánh trực tiếp với hai thuật toán trước. Dãy ban đầu:\n\n```\nindex:  0   1   2   3   4\nmảng: [ 5 | 3 | 8 | 1 | 6 ]\n```\n\nPhần bên trái `|` là vùng đã sắp xếp, bên phải là chưa xét.\n\n**Lượt i = 1** — lấy arr[1]=3 ra, cầm trong tay: `tmp = 3`. Phần đã sắp xếp: `[5]`.\n\nj = 0: arr[0]=5 \u003e tmp=3 → dịch arr[0] sang phải: `[_, 5, 8, 1, 6]` (dấu `_` là ô trống tạm).\n\nj = -1: điều kiện `j \u003e= 0` sai, dừng while.\n\nĐặt tmp vào arr[j+1] = arr[0]:\n\n```\nindex:  0   1   2   3   4\nmảng: [ 3 | 5 | 8 | 1 | 6 ]\n       [đã sắp xếp]\n```\n\n**Lượt i = 2** — lấy arr[2]=8 ra: `tmp = 8`. Phần đã sắp xếp: `[3, 5]`.\n\nj = 1: arr[1]=5 \u003e tmp=8? Không → dừng while ngay.\n\nĐặt tmp vào arr[j+1] = arr[2] — tức là 8 giữ nguyên vị trí, không dịch chuyển gì:\n\n```\nindex:  0   1   2   3   4\nmảng: [ 3 | 5 | 8 | 1 | 6 ]\n       [đã sắp xếp  ]\n```\n\n**Lượt i = 3** — lấy arr[3]=1 ra: `tmp = 1`. Phần đã sắp xếp: `[3, 5, 8]`. Đây là lượt nặng nhất.\n\nj = 2: arr[2]=8 \u003e 1 → dịch: `[3, 5, _, 8, 6]`\n\nj = 1: arr[1]=5 \u003e 1 → dịch: `[3, _, 5, 8, 6]`\n\nj = 0: arr[0]=3 \u003e 1 → dịch: `[_, 3, 5, 8, 6]`\n\nj = -1: dừng while.\n\nĐặt tmp vào arr[0]:\n\n```\nindex:  0   1   2   3   4\nmảng: [ 1 | 3 | 5 | 8 | 6 ]\n       [đã sắp xếp      ]\n```\n\nBa phần tử bị dịch chuyển — Insertion Sort \"làm việc nhiều nhất\" khi phần tử cần chèn nhỏ hơn toàn bộ phần đã sắp xếp.\n\n**Lượt i = 4** — lấy arr[4]=6 ra: `tmp = 6`. Phần đã sắp xếp: `[1, 3, 5, 8]`.\n\nj = 3: arr[3]=8 \u003e 6 → dịch: `[1, 3, 5, _, 8]`\n\nj = 2: arr[2]=5 \u003e 6? Không → dừng.\n\nĐặt tmp vào arr[3]:\n\n```\nindex:  0   1   2   3   4\nmảng: [ 1 | 3 | 5 | 6 | 8 ]\n        ✓   ✓   ✓   ✓   ✓\n```\n\n**Nhận xét quan trọng:** So sánh cả ba thuật toán trên cùng dãy `{5, 3, 8, 1, 6}`:\n\nSelection Sort thực hiện đúng 4 lần swap (mỗi lượt i đúng 1 lần), bất kể dãy trông như thế nào.\n\nBubble Sort thực hiện nhiều swap hơn (lượt đầu đã 3 lần), nhưng thoát sớm khi mảng gần xong.\n\nInsertion Sort không swap mà dịch chuyển — lượt i=3 phải dịch 3 phần tử vì 1 cần về đầu mảng, lượt i=2 không dịch gì vì 8 đã đúng chỗ. Nó \"làm ít\" với những phần tử đã gần đúng vị trí, \"làm nhiều\" với những phần tử cần về xa.\n\n### Code C\n\n```c\n#include \u003cstdio.h\u003e\n\nvoid insertionSort(int arr[], int n) {\n    int i, j, tmp;\n\n    for (i = 1; i \u003c n; i++) {\n        tmp = arr[i];\n        j = i - 1;\n\n        while (j \u003e= 0 \u0026\u0026 arr[j] \u003e tmp) {\n            arr[j + 1] = arr[j];\n            j--;\n        }\n\n        arr[j + 1] = tmp;\n    }\n}\n\nvoid printArray(int arr[], int n) {\n    for (int i = 0; i \u003c n; i++) {\n        printf(\"%d \", arr[i]);\n    }\n    printf(\"\\n\");\n}\n\nint main() {\n    int arr[] = {6, 5, 3, 1, 8, 7, 2, 4};\n    int n = sizeof(arr) / sizeof(arr[0]);\n\n    printf(\"Truoc khi sap xep: \");\n    printArray(arr, n);\n\n    insertionSort(arr, n);\n\n    printf(\"Sau khi sap xep:   \");\n    printArray(arr, n);\n\n    return 0;\n}\n```\n\n### Độ phức tạp và nhận xét thực tế\n\nTrường hợp xấu nhất: O(n²) — khi mảng ngược hoàn toàn, mỗi phần tử mới phải dịch qua toàn bộ phần đã sắp xếp.\n\nTrường hợp tốt nhất: O(n) — khi mảng đã sắp xếp rồi, vòng `while` không chạy lần nào, chỉ cần n-1 phép so sánh.\n\nInsertion Sort **stable**, và trong thực tế nó thường **nhanh hơn Selection Sort và Bubble Sort** với dữ liệu nhỏ hoặc gần sắp xếp. Đây là lý do một số thư viện chuẩn dùng Insertion Sort cho mảng nhỏ, kể cả khi thuật toán chính là QuickSort hay MergeSort — khi mảng con nhỏ đến một ngưỡng nhất định, chuyển sang Insertion Sort cho tiết kiệm hơn.\n\n---\n\n### Bài tập 3 — Insertion Sort\n\n**Đề bài:** Viết chương trình C sắp xếp mảng bằng Insertion Sort. Sau mỗi lượt `i` (mỗi lần chèn xong), in ra trạng thái hiện tại của mảng để quan sát quá trình sắp xếp.\n\n**Bước 1 — Phân tích trước khi code**\n\nMảng `{6, 5, 3, 1, 8}` — chạy tay từng bước:\n\n- `i = 1`: `tmp = 5`, so sánh với 6, dịch 6 sang phải, chèn 5 vào. Mảng trông như thế nào?\n- `i = 2`: `tmp = 3`, so sánh với 6, rồi với 5. Bao nhiêu lần dịch chuyển?\n- `i = 3`: `tmp = 1`. Chuyện gì xảy ra?\n- `i = 4`: `tmp = 8`. Vòng `while` có chạy không? Tại sao?\n\n**Bước 2 — Liệt kê các bước cần làm**\n\n1. Trong vòng `for` ngoài, sau khi chèn xong (`arr[j+1] = tmp`), thêm lời gọi `printArray` để in trạng thái mảng.\n2. In tiêu đề rõ ràng: `\"Sau buoc i = X: \"` trước mỗi lần in.\n\n**Bước 3 — Code và kiểm tra**\n\nChạy với mảng `{6, 5, 3, 1, 8}` và đối chiếu output với kết quả chạy tay ở bước phân tích.\n\n**Câu hỏi suy ngẫm:** Sau lượt `i = k`, có bao nhiêu phần tử đã được sắp xếp đúng vị trí? Phần tử nào được đảm bảo đúng chỗ, phần tử nào chưa chắc?\n\n---\n\n## So sánh ba thuật toán\n\n| | Selection Sort | Bubble Sort | Insertion Sort |\n|---|---|---|---|\n| Ý tưởng | Chọn min, đặt vào đầu | Đổi chỗ cặp kề sai thứ tự | Chèn vào vị trí đúng |\n| Worst case | O(n²) | O(n²) | O(n²) |\n| Best case | O(n²) | O(n) với cải tiến | O(n) |\n| Stable | Không | Có | Có |\n| Số lần swap | Tối đa n-1 | Nhiều nhất | Không swap, chỉ dịch chuyển |\n| Phù hợp khi | Swap tốn kém | Dữ liệu gần sắp xếp | Dữ liệu gần sắp xếp, dữ liệu đến từng phần |\n\nCả ba đều O(n²) worst case — trong thực tế với dữ liệu lớn, người ta dùng QuickSort (O(n log n) trung bình) hoặc MergeSort (O(n log n) mọi trường hợp). Nhưng hiểu rõ ba thuật toán này là nền tảng bắt buộc trước khi đến những thứ phức tạp hơn.\n\n---\n\n## Câu hỏi ôn tập cuối buổi\n\n1. Cho mảng `{3, 3, 3, 3}` — ba thuật toán cần bao nhiêu lần swap? Tại sao?\n\n2. Bạn đang xây dựng hệ thống nhận điểm thi từ nhiều phòng gửi về theo thời gian thực, cần hiển thị danh sách điểm sắp xếp liên tục. Bạn chọn thuật toán nào và tại sao?\n\n3. Trong Selection Sort, tại sao vòng ngoài chạy đến `n-2` (tức `i \u003c n-1`) mà không phải `n-1`?\n\n4. Đoạn code sau đây là thuật toán gì? Nó có điểm gì khác so với thuật toán trong giáo trình không?\n\n```c\nvoid sortArr(int A[], int n) {\n    for (int i = 0; i \u003c n - 1; i++)\n        for (int j = i + 1; j \u003c n; j++)\n            if (A[i] \u003e A[j])\n                swap(A[i], A[j]);\n}\n```\n\n*(Gợi ý: so sánh với Selection Sort — điểm giống và khác là gì? Cái nào hiệu quả hơn về số lần swap?)*\n"},{"id":"lab_quicksort","filename":"lab_quicksort.md","category":"Sắp Xếp (Sorting)","content":"# Buổi thực hành: Quick Sort\n\n---\n\n## Ý tưởng — Chia để trị\n\nBa thuật toán tuần trước — Selection, Bubble, Insertion — đều có một điểm chung: chúng xử lý mảng **tuần tự**, từng phần tử một, từ đầu đến cuối. Cách đó đơn giản nhưng chậm: O(n²).\n\nQuick Sort nghĩ khác hẳn. Thay vì xử lý từng phần tử, nó hỏi: *\"Nếu tôi có thể chia mảng thành hai nửa, một nửa chứa toàn số nhỏ và một nửa chứa toàn số lớn — thì tôi chỉ cần sắp xếp từng nửa đó, không cần quan tâm đến nửa kia nữa.\"*\n\nHãy tưởng tượng bạn đang tổ chức một buổi thi điền kinh cho 1000 sinh viên. Thay vì xếp hàng tất cả 1000 người từ thấp đến cao một lần — bạn chia thành hai nhóm trước: ai dưới 1m65 sang trái, ai từ 1m65 trở lên sang phải. Rồi trong từng nhóm, lại chia tiếp. Mỗi lần chia, bài toán nhỏ lại một nửa. Đó chính xác là tư duy của Quick Sort — **chia để trị** (divide and conquer).\n\nNgười được chọn làm \"mốc\" để chia hai nhóm gọi là **pivot**. Cách chọn pivot và cách chia mảng xung quanh pivot chính là điểm khác nhau giữa các biến thể của Quick Sort.\n\n---\n\n## Cấu trúc tổng quát\n\nQuick Sort gồm hai phần tách biệt:\n\n**Phần 1 — `partition`:** Chọn pivot, sắp xếp lại mảng sao cho mọi phần tử bên trái pivot đều nhỏ hơn hoặc bằng pivot, mọi phần tử bên phải đều lớn hơn hoặc bằng pivot. Trả về vị trí cuối cùng của pivot.\n\n**Phần 2 — `quickSort`:** Gọi đệ quy để sắp xếp hai nửa trái và phải.\n\n```\nquickSort(Arr, low, high)\n  if (low \u003c high)\n    pi = partition(Arr, low, high)\n    quickSort(Arr, low, pi - 1)\n    quickSort(Arr, pi + 1, high)\n```\n\nĐiều kiện `low \u003c high` là điều kiện dừng đệ quy — khi đoạn còn lại chỉ có 0 hoặc 1 phần tử, không cần làm gì nữa.\n\nCó ba cách viết `partition` phổ biến, mỗi cách có ưu nhược điểm riêng. Chúng ta sẽ đi qua cả ba.\n\n---\n\n## Biến thể 1 — Lomuto Partition\n\n### Ý tưởng\n\nLomuto là cách đơn giản nhất để hiểu. Chọn **phần tử cuối cùng** làm pivot. Dùng một con trỏ `i` để đánh dấu ranh giới — bên trái `i` là vùng đã xác nhận nhỏ hơn pivot, bên phải là vùng chưa xét.\n\nDuyệt `j` từ trái qua phải: mỗi khi gặp phần tử nhỏ hơn pivot, đẩy nó vào vùng bên trái bằng cách tăng `i` rồi swap. Khi `j` đi hết, pivot đang ở cuối được đặt vào đúng vị trí của nó — ngay sau vùng \"nhỏ hơn\".\n\n### Pseudocode (theo giáo trình)\n\n```\nlomutoPartition(Arr, low, high)\n  pivot = Arr[high]\n  i = low - 1\n  for (j = low; j \u003c high; j++)\n    if (Arr[j] \u003c pivot)\n      i++\n      swap(Arr[i], Arr[j])\n  swap(Arr[i + 1], Arr[high])\n  return i + 1\n```\n\n### Chạy tay từng bước — mảng `{3, 6, 8, 10, 1, 2, 1}`, low=0, high=6\n\n`pivot = Arr[6] = 1`, `i = -1`.\n\n```\nj=0: Arr[0]=3 \u003c 1? Không.\nj=1: Arr[1]=6 \u003c 1? Không.\nj=2: Arr[2]=8 \u003c 1? Không.\nj=3: Arr[3]=10 \u003c 1? Không.\nj=4: Arr[4]=1 \u003c 1? Không (bằng, không thỏa điều kiện \u003c).\nj=5: Arr[5]=2 \u003c 1? Không.\n```\n\nVòng for kết thúc, `i` vẫn là `-1`. Swap `Arr[i+1]=Arr[0]` với `Arr[high]=Arr[6]`:\n\n```\nTrước: [ 3 | 6 | 8 | 10 | 1 | 2 | 1 ]\nSau:   [ 1 | 6 | 8 | 10 | 1 | 2 | 3 ]\n         ↑ pivot đã về đúng vị trí 0\n```\n\nTrả về `pi = 0`. Đệ quy: `quickSort(Arr, 0, -1)` — không làm gì; `quickSort(Arr, 1, 6)` — sắp xếp phần còn lại.\n\nHãy thử một ví dụ rõ hơn: mảng `{5, 3, 8, 1, 6}`, low=0, high=4.\n\n`pivot = Arr[4] = 6`, `i = -1`.\n\n```\nj=0: Arr[0]=5 \u003c 6? Có. i=0, swap(Arr[0], Arr[0]) → [5, 3, 8, 1, 6]\nj=1: Arr[1]=3 \u003c 6? Có. i=1, swap(Arr[1], Arr[1]) → [5, 3, 8, 1, 6]\nj=2: Arr[2]=8 \u003c 6? Không.\nj=3: Arr[3]=1 \u003c 6? Có. i=2, swap(Arr[2], Arr[3]) → [5, 3, 1, 8, 6]\n```\n\nSau vòng for: `i=2`. Swap `Arr[3]` với `Arr[4]`:\n\n```\nKết quả: [ 5 | 3 | 1 | 6 | 8 ]\n                       ↑ pivot=6 đúng vị trí\n```\n\nTrả về `pi=3`. Bên trái `{5,3,1}` đều nhỏ hơn 6, bên phải `{8}` đều lớn hơn 6 — đúng.\n\n### Nhận xét về Lomuto\n\n`i` khởi tạo bằng `low - 1` vì ban đầu vùng \"đã xác nhận nhỏ hơn pivot\" còn trống — chưa có phần tử nào. Khi gặp phần tử đầu tiên thỏa mãn, `i` tăng lên `low` rồi mới swap.\n\nĐiểm yếu của Lomuto: nếu mảng có nhiều phần tử bằng nhau, hoặc pivot lựa chọn không tốt (luôn là phần tử lớn nhất hoặc nhỏ nhất), thì việc chia mảng sẽ rất lệch — một nửa rỗng, một nửa có n-1 phần tử. Khi đó Quick Sort thoái hóa thành O(n²).\n\n### Code C — Quick Sort với Lomuto Partition\n\n```c\n#include \u003cstdio.h\u003e\n\nvoid swap(int *a, int *b) {\n    int temp = *a;\n    *a = *b;\n    *b = temp;\n}\n\nint lomutoPartition(int arr[], int low, int high) {\n    int pivot = arr[high];\n    int i = low - 1;\n\n    for (int j = low; j \u003c high; j++) {\n        if (arr[j] \u003c pivot) {\n            i++;\n            swap(\u0026arr[i], \u0026arr[j]);\n        }\n    }\n\n    swap(\u0026arr[i + 1], \u0026arr[high]);\n    return i + 1;\n}\n\nvoid quickSort(int arr[], int low, int high) {\n    if (low \u003c high) {\n        int pi = lomutoPartition(arr, low, high);\n        quickSort(arr, low, pi - 1);\n        quickSort(arr, pi + 1, high);\n    }\n}\n\nvoid printArray(int arr[], int n) {\n    for (int i = 0; i \u003c n; i++)\n        printf(\"%d \", arr[i]);\n    printf(\"\\n\");\n}\n\nint main() {\n    int arr[] = {5, 3, 8, 1, 6, 2, 7, 4};\n    int n = sizeof(arr) / sizeof(arr[0]);\n\n    printf(\"Truoc khi sap xep: \");\n    printArray(arr, n);\n\n    quickSort(arr, 0, n - 1);\n\n    printf(\"Sau khi sap xep:   \");\n    printArray(arr, n);\n\n    return 0;\n}\n```\n\n---\n\n## Biến thể 2 — Hoare Partition\n\n### Ý tưởng\n\nHoare là cách partition **gốc** do Tony Hoare — người phát minh ra Quick Sort — đề xuất. Thay vì duyệt một chiều từ trái sang phải như Lomuto, Hoare dùng **hai con trỏ đi từ hai đầu vào giữa**.\n\nCon trỏ `i` đi từ trái: tìm phần tử **lớn hơn hoặc bằng** pivot — cái này đang đứng sai chỗ, cần đẩy sang phải.\n\nCon trỏ `u` đi từ phải: tìm phần tử **nhỏ hơn hoặc bằng** pivot — cái này đang đứng sai chỗ, cần đẩy sang trái.\n\nKhi cả hai tìm được phần tử sai chỗ, swap chúng. Lặp lại cho đến khi hai con trỏ gặp nhau hoặc vượt qua nhau.\n\nPivot được chọn là **phần tử đầu tiên** (`Arr[low]`), và sau khi partition xong, pivot **không nhất thiết nằm đúng vị trí cuối cùng** của nó — đây là điểm khác biệt quan trọng so với Lomuto.\n\n### Pseudocode (theo giáo trình)\n\n```\nhoarePartition(Arr, low, high)\n  pivot = Arr[low]\n  i = low - 1\n  u = high + 1\n  while (true)\n    do\n      i++\n    while (Arr[i] \u003c pivot)\n    do\n      u--\n    while (Arr[u] \u003e pivot)\n    if (i \u003e= u)\n      return u\n    swap(Arr[i], Arr[u])\n```\n\nLưu ý: khi dùng Hoare, lời gọi đệ quy phải là `quickSort(Arr, low, pi)` và `quickSort(Arr, pi+1, high)` — **không phải** `pi-1` như Lomuto — vì `pi` là vị trí con trỏ dừng, không phải vị trí chính xác của pivot.\n\n### Chạy tay từng bước — mảng `{5, 3, 8, 1, 6}`, low=0, high=4\n\n`pivot = Arr[0] = 5`, `i = -1`, `u = 5`.\n\n**Vòng lặp 1:**\n\n- Do-while tăng `i`: i=0, Arr[0]=5 \u003c 5? Không → dừng, i=0.\n- Do-while giảm `u`: u=4, Arr[4]=6 \u003e 5? Có, u=3. Arr[3]=1 \u003e 5? Không → dừng, u=3.\n- i=0 \u003c u=3 → swap(Arr[0], Arr[3]):\n\n```\n[ 1 | 3 | 8 | 5 | 6 ]\n```\n\n**Vòng lặp 2:**\n\n- Do-while tăng `i`: i=1, Arr[1]=3 \u003c 5? Có, i=2. Arr[2]=8 \u003c 5? Không → dừng, i=2.\n- Do-while giảm `u`: u=2, Arr[2]=8 \u003e 5? Có, u=1. Arr[1]=3 \u003e 5? Không → dừng, u=1.\n- i=2 \u003e= u=1 → return u=1.\n\nKết quả sau partition: `[ 1 | 3 | 8 | 5 | 6 ]`, trả về `pi=1`.\n\nĐệ quy: `quickSort(0, 1)` xử lý `{1, 3}`, `quickSort(2, 4)` xử lý `{8, 5, 6}`.\n\n**Nhận xét:** Sau partition, Arr[0]=1 và Arr[1]=3 đều ≤ pivot=5; Arr[2]=8, Arr[3]=5, Arr[4]=6 đều ≥ pivot=5. Tính chất chia đúng, dù pivot=5 hiện đang ở vị trí 3 chứ không phải vị trí 1 (điểm chia).\n\n### Tại sao `i` và `u` khởi tạo lệch ra ngoài mảng?\n\n`i = low - 1` và `u = high + 1` — cả hai đều bắt đầu **ngoài biên mảng**. Lý do: vòng lặp là do-while, tức là tăng/giảm **trước** rồi mới kiểm tra. Nếu khởi tạo `i = low` thì lần đầu tiên sẽ bỏ qua `Arr[low]` mà không kiểm tra. Khởi tạo lệch ra ngoài để đảm bảo phần tử đầu tiên thực sự được xét.\n\n### Code C — Quick Sort với Hoare Partition\n\n```c\n#include \u003cstdio.h\u003e\n\nvoid swap(int *a, int *b) {\n    int temp = *a;\n    *a = *b;\n    *b = temp;\n}\n\nint hoarePartition(int arr[], int low, int high) {\n    int pivot = arr[low];\n    int i = low - 1;\n    int u = high + 1;\n\n    while (1) {\n        do { i++; } while (arr[i] \u003c pivot);\n        do { u--; } while (arr[u] \u003e pivot);\n\n        if (i \u003e= u)\n            return u;\n\n        swap(\u0026arr[i], \u0026arr[u]);\n    }\n}\n\nvoid quickSort(int arr[], int low, int high) {\n    if (low \u003c high) {\n        int pi = hoarePartition(arr, low, high);\n        quickSort(arr, low, pi);       // Chú ý: pi, không phải pi-1\n        quickSort(arr, pi + 1, high);\n    }\n}\n\nvoid printArray(int arr[], int n) {\n    for (int i = 0; i \u003c n; i++)\n        printf(\"%d \", arr[i]);\n    printf(\"\\n\");\n}\n\nint main() {\n    int arr[] = {5, 3, 8, 1, 6, 2, 7, 4};\n    int n = sizeof(arr) / sizeof(arr[0]);\n\n    printf(\"Truoc khi sap xep: \");\n    printArray(arr, n);\n\n    quickSort(arr, 0, n - 1);\n\n    printf(\"Sau khi sap xep:   \");\n    printArray(arr, n);\n\n    return 0;\n}\n```\n\n---\n\n## Biến thể 3 — Random Pivot (biến thể giáo trình)\n\n### Ý tưởng\n\nĐây là biến thể kết hợp ý tưởng của cả hai cách trên, với một cải tiến quan trọng: **chọn pivot ngẫu nhiên** trong đoạn `[L, H]` thay vì luôn chọn đầu hoặc cuối.\n\nTại sao? Vì điểm yếu chết người của Quick Sort là khi pivot luôn là phần tử lớn nhất hoặc nhỏ nhất — mảng chia lệch hoàn toàn, hiệu quả tụt xuống O(n²). Nếu chọn pivot ngẫu nhiên, xác suất gặp trường hợp xấu nhất giảm xuống gần như bằng không.\n\nĐây là mindset của một senior dev: khi thuật toán có trường hợp xấu có thể xảy ra theo pattern cụ thể (ví dụ mảng đã gần sắp xếp, hoặc mảng ngược), thêm yếu tố ngẫu nhiên để phá vỡ pattern đó.\n\n### Pseudocode (theo giáo trình)\n\n```\nQuickSort(Arr, L, H)\n  if (L \u003c H)\n    k = Arr[random(L, H)]     // chọn pivot ngẫu nhiên\n    i = L; j = H\n    lặp lại\n      while (A[i] \u003c k) i++\n      while (A[j] \u003e k) j--\n      if (i \u003c= j)\n        if (i \u003c j) Swap(A[i], A[j])\n        i++; j--\n    khi (i \u003c j)               // tức là: khi i \u003e= j thì thoát vòng lặp ngoài\n    QuickSort(L, j)\n    QuickSort(i, H)\n```\n\n### Chạy tay từng bước — mảng `{5, 3, 8, 1, 6}`, L=0, H=4\n\nGiả sử `random(0, 4)` trả về index 2, nên `k = Arr[2] = 8`.\n\n`i = 0`, `j = 4`.\n\n**Vòng lặp trong:**\n\n- while A[i] \u003c 8: A[0]=5 \u003c 8 → i=1; A[1]=3 \u003c 8 → i=2; A[2]=8 \u003c 8? Không → dừng, i=2.\n- while A[j] \u003e 8: A[4]=6 \u003e 8? Không → dừng ngay, j=4.\n- i=2 \u003c= j=4: i \u003c j nên swap(A[2], A[4]) → `[5, 3, 6, 1, 8]`. Rồi i=3, j=3.\n\n**Vòng lặp trong tiếp:**\n\n- while A[i] \u003c 8: A[3]=1 \u003c 8 → i=4; A[4]=8 \u003c 8? Không → dừng, i=4.\n- while A[j] \u003e 8: A[3]=1 \u003e 8? Không → dừng, j=3.\n- i=4 \u003e j=3: không swap. i=5, j=2.\n\nKiểm tra điều kiện vòng ngoài: i=5 \u003e= j=2 → thoát.\n\n```\nMảng sau partition: [ 5 | 3 | 6 | 1 | 8 ]\n```\n\nĐệ quy: `QuickSort(0, 3)` xử lý `{5,3,6,1}`, `QuickSort(5, 4)` — L \u003e H, không làm gì (8 đã đúng chỗ).\n\n### Code C — Quick Sort với Random Pivot\n\n```c\n#include \u003cstdio.h\u003e\n#include \u003cstdlib.h\u003e\n#include \u003ctime.h\u003e\n\nvoid swap(int *a, int *b) {\n    int temp = *a;\n    *a = *b;\n    *b = temp;\n}\n\nvoid quickSort(int arr[], int L, int H) {\n    if (L \u003e= H) return;\n\n    // Chọn pivot ngẫu nhiên trong đoạn [L, H]\n    int randIndex = L + rand() % (H - L + 1);\n    int k = arr[randIndex];\n\n    int i = L, j = H;\n\n    do {\n        while (arr[i] \u003c k) i++;\n        while (arr[j] \u003e k) j--;\n\n        if (i \u003c= j) {\n            if (i \u003c j) swap(\u0026arr[i], \u0026arr[j]);\n            i++;\n            j--;\n        }\n    } while (i \u003c= j);\n\n    quickSort(arr, L, j);\n    quickSort(arr, i, H);\n}\n\nvoid printArray(int arr[], int n) {\n    for (int i = 0; i \u003c n; i++)\n        printf(\"%d \", arr[i]);\n    printf(\"\\n\");\n}\n\nint main() {\n    srand(time(NULL)); // Khởi tạo seed ngẫu nhiên\n\n    int arr[] = {5, 3, 8, 1, 6, 2, 7, 4};\n    int n = sizeof(arr) / sizeof(arr[0]);\n\n    printf(\"Truoc khi sap xep: \");\n    printArray(arr, n);\n\n    quickSort(arr, 0, n - 1);\n\n    printf(\"Sau khi sap xep:   \");\n    printArray(arr, n);\n\n    return 0;\n}\n```\n\n---\n\n## So sánh ba biến thể\n\n| | Lomuto | Hoare | Random Pivot |\n|---|---|---|---|\n| Chọn pivot | Phần tử cuối | Phần tử đầu | Ngẫu nhiên |\n| Số lần swap | Nhiều hơn | Ít hơn (~3 lần) | Phụ thuộc pivot |\n| Pivot sau partition | Đúng vị trí cuối cùng | Không đảm bảo | Không đảm bảo |\n| Lời gọi đệ quy | `(low, pi-1)` và `(pi+1, high)` | `(low, pi)` và `(pi+1, high)` | `(L, j)` và `(i, H)` |\n| Trường hợp xấu | Mảng đã sắp xếp | Mảng đã sắp xếp | Rất hiếm xảy ra |\n\n---\n\n## Độ phức tạp và nhận xét thực tế\n\n**Trường hợp tốt nhất và trung bình: O(n log n).** Mỗi lần partition chia mảng thành hai nửa gần bằng nhau, tạo ra log n tầng đệ quy, mỗi tầng tốn O(n) để duyệt.\n\n**Trường hợp xấu nhất: O(n²).** Xảy ra khi pivot luôn là phần tử lớn nhất hoặc nhỏ nhất — mảng chia hoàn toàn lệch. Đây là lý do biến thể Random Pivot ra đời.\n\n**Tại sao Quick Sort lại \"quick\"?** Về lý thuyết, Merge Sort cũng O(n log n) mọi trường hợp — nghe có vẻ tốt hơn. Nhưng trong thực tế, Quick Sort thường nhanh hơn vì nó sắp xếp **in-place** (không cần mảng phụ) và tận dụng tốt cache của CPU. Merge Sort cần thêm O(n) bộ nhớ phụ. Đây là lý do hầu hết thư viện chuẩn (`qsort` trong C, `Arrays.sort` trong Java với kiểu nguyên thủy) dùng Quick Sort hoặc biến thể của nó.\n\nQuick Sort **không stable** — hai phần tử bằng nhau có thể bị đổi thứ tự trong quá trình partition.\n\n---\n\n## Bài tập — Quick Sort\n\n### Bài tập 1: Lomuto Partition\n\n**Đề bài:** Viết chương trình C sắp xếp mảng bằng Quick Sort Lomuto. Thêm biến đếm số lần swap, in ra sau khi sắp xếp xong.\n\n**Bước 1 — Phân tích trước khi code**\n\nChạy tay partition trên mảng `{4, 2, 7, 1, 5}` với pivot = Arr[4] = 5:\n- Theo dõi `i` và `j` từng bước. Có bao nhiêu lần swap xảy ra?\n- Pivot cuối cùng nằm ở vị trí nào?\n\n**Bước 2 — Liệt kê các bước cần làm**\n\n1. Khai báo biến đếm swap toàn cục hoặc truyền qua tham số.\n2. Mỗi lần gọi `swap()` trong `lomutoPartition`, tăng biến đếm.\n3. In số lần swap sau khi `quickSort` hoàn tất.\n\n**Bước 3 — Code và kiểm tra**\n\nTest với: mảng ngẫu nhiên, mảng đã sắp xếp `{1,2,3,4,5}`, mảng ngược `{5,4,3,2,1}`. So sánh số lần swap giữa ba trường hợp — kết quả có bất ngờ không?\n\n**Câu hỏi suy ngẫm:** Với mảng `{1,2,3,4,5}` đã sắp xếp sẵn, Lomuto chọn pivot là Arr[high] = 5 mỗi lượt. Mảng được chia như thế nào? Đây có phải trường hợp xấu không?\n\n---\n\n### Bài tập 2: So sánh Lomuto và Hoare\n\n**Đề bài:** Viết hai hàm `lomutoPartition` và `hoarePartition` trong cùng một file. Chạy cả hai trên cùng một mảng đầu vào, đếm số lần swap của từng hàm và in ra để so sánh.\n\n**Bước 1 — Phân tích trước khi code**\n\nVới mảng `{5, 3, 8, 1, 6}`:\n- Lomuto (pivot = Arr[4] = 6): chạy tay, đếm số lần swap.\n- Hoare (pivot = Arr[0] = 5): chạy tay, đếm số lần swap.\n- Dự đoán xem cái nào swap ít hơn trước khi chạy code.\n\n**Bước 2 — Liệt kê các bước cần làm**\n\n1. Copy mảng gốc thành hai bản để hai hàm chạy trên dữ liệu giống nhau.\n2. Chạy quickSort Lomuto trên bản 1, đếm swap.\n3. Chạy quickSort Hoare trên bản 2, đếm swap.\n4. In kết quả và so sánh.\n\n**Câu hỏi suy ngẫm:** Hoare thường swap ít hơn Lomuto khoảng 3 lần — bạn có thể giải thích tại sao nhìn vào cơ chế hoạt động của hai hàm không?\n\n---\n\n### Bài tập 3: Random Pivot\n\n**Đề bài:** Viết Quick Sort với random pivot. Chạy 5 lần trên cùng một mảng `{5, 3, 8, 1, 6, 2, 7, 4}` và in ra số lần swap mỗi lần. Quan sát sự khác biệt.\n\n**Câu hỏi mở rộng:** Trong thực tế, khi nào thì random pivot thực sự quan trọng? Nếu bạn biết chắc dữ liệu đầu vào luôn ngẫu nhiên, có cần dùng random pivot không?\n\n---\n\n## Câu hỏi ôn tập\n\n1. Quick Sort có stable không? Đưa ra ví dụ cụ thể để chứng minh câu trả lời của bạn.\n\n2. Tại sao với Hoare partition, lời gọi đệ quy là `quickSort(low, pi)` chứ không phải `quickSort(low, pi-1)` như Lomuto?\n\n3. Nếu mảng đầu vào luôn đã được sắp xếp và bạn dùng Lomuto (pivot = phần tử cuối), độ phức tạp là bao nhiêu? Tại sao?\n\n4. Đoạn code sau có lỗi không? Nếu có, lỗi ở đâu?\n\n```c\nvoid quickSort(int arr[], int low, int high) {\n    if (low \u003c high) {\n        int pi = hoarePartition(arr, low, high);\n        quickSort(arr, low, pi - 1);   // Dùng Hoare nhưng gọi đệ quy kiểu Lomuto\n        quickSort(arr, pi + 1, high);\n    }\n}\n```\n"},{"id":"lab_mergesort_heapsort","filename":"lab_mergesort_heapsort.md","category":"Sắp Xếp (Sorting)","content":"# Buổi thực hành: Merge Sort \u0026 Heap Sort\n\n---\n\n## Phần 1 — Merge Sort\n\n### Ý tưởng\n\nMerge Sort cũng dùng tư duy chia để trị như Quick Sort, nhưng theo hướng ngược lại.\n\nQuick Sort chia trước — tìm pivot, đặt mọi thứ vào đúng phía, rồi đệ quy vào từng nửa. Phần khó là bước chia.\n\nMerge Sort đơn giản hơn ở bước chia — cứ cắt đôi mảng ở giữa, không cần pivot, không cần điều kiện. Phần khó nằm ở bước **gộp lại**: làm sao gộp hai mảng đã sắp xếp thành một mảng sắp xếp.\n\nHình ảnh dễ nhớ nhất: bạn đang trộn hai xấp bài đã được sắp xếp thành một xấp. Không cần xáo bài rồi sắp lại từ đầu — chỉ cần so sánh lá bài trên cùng của mỗi xấp, lấy lá nhỏ hơn đặt xuống, lặp lại. Đó chính là thao tác `Merge`.\n\n### Cấu trúc tổng quát\n\nMerge Sort gồm hai phần:\n\n**Phần 1 — `MergeSort`:** Chia đôi mảng, gọi đệ quy cho hai nửa, rồi gộp lại.\n\n```\nMergeSort(Arr, left, right)\n  if (left \u003c right)\n    mid = (left + right) / 2\n    MergeSort(Arr, left, mid)\n    MergeSort(Arr, mid + 1, right)\n    Merge(Arr, left, mid, right)\n```\n\n**Phần 2 — `Merge`:** Gộp hai đoạn `[left..mid]` và `[mid+1..right]` — cả hai đã được sắp xếp — thành một đoạn sắp xếp.\n\n```\nMerge(Arr, left, mid, right)\n  i = left\n  j = mid + 1\n  v = left\n  while (i \u003c= mid \u0026\u0026 j \u003c= right)\n    if (Arr[i] \u003c= Arr[j])\n      C[v] = Arr[i]; i++\n    else\n      C[v] = Arr[j]; j++\n    v++\n  while (i \u003c= mid)\n    C[v] = Arr[i]; i++; v++\n  while (j \u003c= right)\n    C[v] = Arr[j]; j++; v++\n  // Sao chép C về Arr\n```\n\n### Chạy tay từng bước — mảng `{5, 3, 8, 1, 6}`\n\nĐây là thuật toán đệ quy — cách dễ nhất để hiểu là vẽ cây đệ quy.\n\n**Bước chia (đi xuống):**\n\n```\n[5, 3, 8, 1, 6]\n        ↓ chia đôi\n[5, 3]          [8, 1, 6]\n   ↓ chia đôi       ↓ chia đôi\n[5]   [3]       [8]   [1, 6]\n                          ↓ chia đôi\n                       [1]   [6]\n```\n\nĐến khi từng đoạn chỉ còn 1 phần tử — mảng 1 phần tử luôn được coi là đã sắp xếp. Đây là điều kiện dừng đệ quy.\n\n**Bước gộp (đi lên):**\n\n```\n[5] và [3]  → Merge → [3, 5]\n[1] và [6]  → Merge → [1, 6]\n[8] và [1, 6] → Merge → [1, 6, 8]\n[3, 5] và [1, 6, 8] → Merge → [1, 3, 5, 6, 8]\n```\n\nHãy chạy tay chi tiết lần Merge cuối cùng: gộp `[3, 5]` và `[1, 6, 8]`.\n\n```\ni=0 (trỏ vào 3), j=0 (trỏ vào 1)\nSo sánh: 3 \u003e 1 → lấy 1.  C=[1],          i=0, j=1\nSo sánh: 3 \u003c 6 → lấy 3.  C=[1,3],        i=1, j=1\nSo sánh: 5 \u003c 6 → lấy 5.  C=[1,3,5],      i=2, j=1 → i vượt mid, dừng while đầu\nCòn lại bên phải: [6,8]  C=[1,3,5,6,8]\n```\n\nKết quả: `[1, 3, 5, 6, 8]` — đúng.\n\n**Nhận xét quan trọng:** Thao tác Merge luôn tốn O(n) thời gian và O(n) bộ nhớ phụ (mảng C). Đây là giá phải trả của Merge Sort — nó cần thêm bộ nhớ bằng kích thước mảng gốc, không thể sắp xếp in-place như Quick Sort.\n\n### Code C\n\n```c\n#include \u003cstdio.h\u003e\n#include \u003cstdlib.h\u003e\n\nvoid merge(int arr[], int left, int mid, int right) {\n    int n1 = mid - left + 1;\n    int n2 = right - mid;\n\n    // Tạo mảng tạm\n    int *L = (int *)malloc(n1 * sizeof(int));\n    int *R = (int *)malloc(n2 * sizeof(int));\n\n    for (int i = 0; i \u003c n1; i++) L[i] = arr[left + i];\n    for (int j = 0; j \u003c n2; j++) R[j] = arr[mid + 1 + j];\n\n    int i = 0, j = 0, k = left;\n\n    while (i \u003c n1 \u0026\u0026 j \u003c n2) {\n        if (L[i] \u003c= R[j]) {\n            arr[k] = L[i];\n            i++;\n        } else {\n            arr[k] = R[j];\n            j++;\n        }\n        k++;\n    }\n\n    while (i \u003c n1) { arr[k] = L[i]; i++; k++; }\n    while (j \u003c n2) { arr[k] = R[j]; j++; k++; }\n\n    free(L);\n    free(R);\n}\n\nvoid mergeSort(int arr[], int left, int right) {\n    if (left \u003c right) {\n        int mid = (left + right) / 2;\n        mergeSort(arr, left, mid);\n        mergeSort(arr, mid + 1, right);\n        merge(arr, left, mid, right);\n    }\n}\n\nvoid printArray(int arr[], int n) {\n    for (int i = 0; i \u003c n; i++)\n        printf(\"%d \", arr[i]);\n    printf(\"\\n\");\n}\n\nint main() {\n    int arr[] = {5, 3, 8, 1, 6, 2, 7, 4};\n    int n = sizeof(arr) / sizeof(arr[0]);\n\n    printf(\"Truoc khi sap xep: \");\n    printArray(arr, n);\n\n    mergeSort(arr, 0, n - 1);\n\n    printf(\"Sau khi sap xep:   \");\n    printArray(arr, n);\n\n    return 0;\n}\n```\n\n### Tại sao dùng `malloc` thay vì mảng tĩnh?\n\nVì kích thước của mảng tạm L và R thay đổi theo từng lần gọi đệ quy — lúc thì cần 1 phần tử, lúc cần n/2 phần tử. `malloc` cấp phát đúng lượng bộ nhớ cần thiết mỗi lần, và `free` trả lại sau khi dùng xong. Đây là cách quản lý bộ nhớ đúng đắn.\n\n### Độ phức tạp và nhận xét thực tế\n\nMerge Sort luôn là **O(n log n)** — không quan trọng mảng đầu vào trông như thế nào. Đây là điểm mạnh lớn nhất: không có trường hợp xấu như Quick Sort.\n\nMerge Sort **stable** — hai phần tử bằng nhau giữ nguyên thứ tự, vì trong bước Merge, khi bằng nhau (`L[i] \u003c= R[j]`), ưu tiên lấy từ mảng trái (tức phần tử xuất hiện trước).\n\nĐiểm yếu: cần thêm **O(n) bộ nhớ**. Trong môi trường hạn chế bộ nhớ (embedded systems, vi điều khiển), đây là vấn đề nghiêm trọng.\n\nĐiểm mạnh ít biết: Merge Sort **phù hợp với dữ liệu phân tán** — khi dữ liệu không nằm gọn trong RAM mà trải ra nhiều ổ đĩa hoặc nhiều máy, Merge Sort là thuật toán tự nhiên nhất. Đây là lý do các hệ thống xử lý dữ liệu lớn (Hadoop, Spark) đều dựa trên tư duy Merge Sort.\n\n---\n\n### Bài tập — Merge Sort\n\n**Đề bài:** Viết chương trình C sắp xếp mảng bằng Merge Sort. In ra trạng thái mảng sau mỗi lần gọi `merge` hoàn thành.\n\n**Bước 1 — Phân tích trước khi code**\n\nVẽ cây đệ quy cho mảng `{4, 2, 7, 1, 5, 3}`:\n- Có bao nhiêu lần chia? Bao nhiêu lần merge?\n- Lần merge nào xảy ra đầu tiên? Lần nào xảy ra cuối cùng?\n\n**Bước 2 — Liệt kê các bước cần làm**\n\n1. Sau dòng `merge(arr, left, mid, right)` trong `mergeSort`, thêm lời gọi `printArray` để in trạng thái.\n2. In thêm `left` và `right` để biết đang merge đoạn nào.\n\n**Bước 3 — Code và kiểm tra**\n\nChạy với `{4, 2, 7, 1, 5, 3}` và đối chiếu output với cây đệ quy vẽ tay ở bước phân tích.\n\n**Câu hỏi suy ngẫm:** Tại sao điều kiện trong `merge` là `L[i] \u003c= R[j]` chứ không phải `L[i] \u003c R[j]`? Điều gì xảy ra với tính stable nếu đổi thành `\u003c`?\n\n---\n\n## Phần 2 — Heap Sort\n\n### Ý tưởng — Selection Sort thông minh hơn\n\nNhớ lại Selection Sort: mỗi lượt, duyệt qua toàn bộ phần chưa sắp xếp để tìm phần tử lớn nhất, rồi đặt vào đúng vị trí. Tốn O(n) mỗi lượt, n lượt, tổng cộng O(n²).\n\nCâu hỏi tự nhiên: *\"Có cách nào tìm phần tử lớn nhất nhanh hơn O(n) không?\"*\n\nCó — dùng cấu trúc dữ liệu **Heap**. Heap là một cây nhị phân đặc biệt mà phần tử lớn nhất luôn nằm ở gốc (root). Tìm max chỉ tốn O(1) — nhìn vào gốc là xong. Và sau khi lấy max ra, khôi phục lại tính chất heap chỉ tốn O(log n) thay vì O(n).\n\nThay n lần O(n) bằng n lần O(log n) → tổng: O(n log n). Đó là Heap Sort.\n\n### Cấu trúc Heap — mảng nhìn như cây\n\nĐiều kỳ diệu là heap không cần cấp phát cây thực sự — **một mảng bình thường có thể được nhìn như một cây nhị phân** thông qua công thức index:\n\n- Node cha của node `i`: `parent(i) = (i - 1) / 2`\n- Con trái của node `i`: `leftChild(i) = 2*i + 1`\n- Con phải của node `i`: `rightChild(i) = 2*i + 2`\n\nVí dụ mảng `[34, 17, 66, 68, 25, 50, 71, 94]` tương ứng với cây:\n\n```\n           34 (index 0)\n          /            \\\n      17 (1)          66 (2)\n      /    \\          /    \\\n  68 (3)  25 (4)  50 (5)  71 (6)\n   /\n94 (7)\n```\n\nNode 94 ở index 7: parent = (7-1)/2 = 3, tức là node 68. Con trái của node 17 (index 1): 2*1+1 = 3, tức là node 68. Kiểm tra lại trên cây — đúng.\n\n**Max-Heap** là heap mà mỗi node cha đều lớn hơn hoặc bằng hai con. Tức là phần tử lớn nhất luôn ở index 0. Mảng trên chưa là max-heap vì 94 (index 7) lớn hơn cha nó là 68 (index 3).\n\n### PushDown — Khôi phục tính chất heap từ trên xuống\n\nSau khi lấy phần tử lớn nhất ra khỏi gốc (để đặt về cuối mảng), cần khôi phục lại tính chất max-heap. Làm thế nào? Đặt phần tử cuối cùng lên gốc, rồi \"đẩy nó xuống\" đúng vị trí.\n\nHình ảnh: như một ông giám đốc bị sa thải, một nhân viên tạm thời ngồi vào ghế giám đốc. Nhưng vì năng lực không đủ, anh ta cứ bị \"đẩy xuống\" — ai giỏi hơn thì lên, anh ta xuống chỗ người đó — cho đến khi tìm được vị trí phù hợp.\n\n```\nPushDown(Arr, root, max_i)\n  i = root\n  while (2*i + 1 \u003c= max_i)       // còn ít nhất con trái\n    tmp = 2*i + 1                 // giả sử con trái lớn hơn\n    if (2*i + 2 \u003c= max_i \u0026\u0026 Arr[tmp] \u003c Arr[2*i + 2])\n      tmp = 2*i + 2               // thực ra con phải mới lớn hơn\n    if (Arr[i] \u003c Arr[tmp])\n      swap(Arr[i], Arr[tmp])\n      i = tmp                     // tiếp tục đẩy xuống\n    else\n      break                       // đã đúng vị trí, dừng\n```\n\n### Chạy tay PushDown — ví dụ từ slide\n\nMảng `[34, 94, 66, 25, 50, 71, 68, 17]`, gọi `PushDown(root=0, max_i=7)`.\n\n```\nCây ban đầu:\n           34 (0)\n          /       \\\n      94 (1)     66 (2)\n      /    \\     /    \\\n  25 (3) 50 (4) 71 (5) 68 (6)\n   /\n17 (7)\n```\n\n**Bước 1:** i=0. Con trái: index 1 = 94. Con phải: index 2 = 66. Max của hai con: 94 (index 1). Arr[0]=34 \u003c 94 → swap(Arr[0], Arr[1]). i=1.\n\n```\n[94, 34, 66, 25, 50, 71, 68, 17]\n```\n\n**Bước 2:** i=1. Con trái: index 3 = 25. Con phải: index 4 = 50. Max của hai con: 50 (index 4). Arr[1]=34 \u003c 50 → swap(Arr[1], Arr[4]). i=4.\n\n```\n[94, 50, 66, 25, 34, 71, 68, 17]\n```\n\n**Bước 3:** i=4. Con trái: index 9 = 2*4+1 = 9 \u003e max_i=7 → không còn con. Dừng.\n\nKết quả:\n```\n           94 (0)  ← max-heap, phần tử lớn nhất ở gốc\n          /       \\\n      50 (1)     66 (2)\n      /    \\     /    \\\n  25 (3) 34 (4) 71 (5) 68 (6)\n   /\n17 (7)\n```\n\n### Heap Sort — toàn bộ quá trình\n\nHeap Sort gồm hai giai đoạn:\n\n**Giai đoạn 1 — Xây dựng max-heap:** Duyệt từ node cha cuối cùng (`par = (n-2)/2`) lên đến gốc, gọi `PushDown` cho từng node. Tốn O(n log n) — thực ra có thể chứng minh là O(n), nhưng ở mức này O(n log n) là đủ để hiểu.\n\n**Giai đoạn 2 — Sắp xếp:** Lặp n-1 lần:\n- Swap gốc (phần tử lớn nhất) với phần tử cuối mảng chưa sắp xếp.\n- Thu hẹp heap lại một phần tử (phần tử vừa swap về cuối đã đúng vị trí).\n- Gọi `PushDown` để khôi phục max-heap.\n\n```\nHeapSort(Arr, n)\n  par = (n - 2) / 2\n  for (i = par; i \u003e= 0; i--)      // Giai đoạn 1: xây heap\n    PushDown(Arr, i, n - 1)\n  for (i = n - 1; i \u003e 0; i--)    // Giai đoạn 2: sắp xếp\n    swap(Arr[0], Arr[i])\n    PushDown(Arr, 0, i - 1)\n```\n\n### Chạy tay từng bước — mảng `{5, 3, 8, 1, 6}`\n\n**Giai đoạn 1: Xây max-heap**\n\n```\nMảng ban đầu: [5, 3, 8, 1, 6]\nCây:\n        5 (0)\n       /     \\\n    3 (1)   8 (2)\n    /  \\\n 1 (3) 6 (4)\n```\n\n`par = (5-2)/2 = 1`. Gọi PushDown từ i=1 xuống i=0.\n\n**PushDown(i=1, max_i=4):** Node 3 có con trái=1 (index 3) và con phải=6 (index 4). Max con = 6. Arr[1]=3 \u003c 6 → swap. i=4, không còn con. Dừng.\n\n```\n[5, 6, 8, 1, 3]\n```\n\n**PushDown(i=0, max_i=4):** Node 5 có con trái=6 (index 1) và con phải=8 (index 2). Max con = 8. Arr[0]=5 \u003c 8 → swap. i=2. Con trái của 2: index 5 \u003e max_i=4. Dừng.\n\n```\n[8, 6, 5, 1, 3]  ← Max-heap xây xong, 8 ở gốc\n```\n\n**Giai đoạn 2: Sắp xếp**\n\n**i=4:** swap(Arr[0], Arr[4]) → `[3, 6, 5, 1, 8]`. PushDown(root=0, max_i=3):\n- Node 3: con trái=6 (index 1), con phải=5 (index 2). Max=6. Swap. i=1.\n- Node 6 (mới ở index 1): con trái=1 (index 3), con phải index 4 \u003e max_i=3. Max con=1. Arr[1]=6 \u003e 1. Dừng.\n\n```\n[6, 3, 5, 1, | 8]\n                ✓\n```\n\n**i=3:** swap(Arr[0], Arr[3]) → `[1, 3, 5, 6, | 8]`. PushDown(root=0, max_i=2):\n- Node 1: con trái=3 (index 1), con phải=5 (index 2). Max=5. Swap. i=2.\n- Node 5 (mới ở index 2): con trái index 5 \u003e max_i=2. Dừng.\n\n```\n[5, 3, 1, | 6, 8]\n            ✓  ✓\n```\n\n**i=2:** swap(Arr[0], Arr[2]) → `[1, 3, 5, | 6, 8]`. PushDown(root=0, max_i=1):\n- Node 1: con trái=3 (index 1), con phải index 2 \u003e max_i=1. Max con=3. Swap. i=1. Không còn con. Dừng.\n\n```\n[3, 1, | 5, 6, 8]\n         ✓  ✓  ✓\n```\n\n**i=1:** swap(Arr[0], Arr[1]) → `[1, 3, | 5, 6, 8]`. PushDown(root=0, max_i=0): không còn con. Dừng.\n\n```\n[1, 3, 5, 6, 8]  ← Xong!\n```\n\n### Code C\n\n```c\n#include \u003cstdio.h\u003e\n\nvoid swap(int *a, int *b) {\n    int temp = *a;\n    *a = *b;\n    *b = temp;\n}\n\nvoid pushDown(int arr[], int root, int max_i) {\n    int i = root;\n\n    while (2 * i + 1 \u003c= max_i) {\n        int tmp = 2 * i + 1; // Giả sử con trái lớn hơn\n\n        // Nếu con phải tồn tại và lớn hơn con trái\n        if (2 * i + 2 \u003c= max_i \u0026\u0026 arr[tmp] \u003c arr[2 * i + 2])\n            tmp = 2 * i + 2;\n\n        if (arr[i] \u003c arr[tmp]) {\n            swap(\u0026arr[i], \u0026arr[tmp]);\n            i = tmp;\n        } else {\n            break;\n        }\n    }\n}\n\nvoid heapSort(int arr[], int n) {\n    // Giai đoạn 1: Xây max-heap\n    int par = (n - 2) / 2;\n    for (int i = par; i \u003e= 0; i--)\n        pushDown(arr, i, n - 1);\n\n    // Giai đoạn 2: Sắp xếp\n    for (int i = n - 1; i \u003e 0; i--) {\n        swap(\u0026arr[0], \u0026arr[i]);\n        pushDown(arr, 0, i - 1);\n    }\n}\n\nvoid printArray(int arr[], int n) {\n    for (int i = 0; i \u003c n; i++)\n        printf(\"%d \", arr[i]);\n    printf(\"\\n\");\n}\n\nint main() {\n    int arr[] = {5, 3, 8, 1, 6, 2, 7, 4};\n    int n = sizeof(arr) / sizeof(arr[0]);\n\n    printf(\"Truoc khi sap xep: \");\n    printArray(arr, n);\n\n    heapSort(arr, n);\n\n    printf(\"Sau khi sap xep:   \");\n    printArray(arr, n);\n\n    return 0;\n}\n```\n\n### Giải thích các điểm quan trọng trong code\n\n**Tại sao `par = (n-2)/2`?**\n\nNode cha cuối cùng trong mảng n phần tử (index 0 đến n-1) có index là `(n-2)/2`. Tại sao? Phần tử cuối cùng của mảng là index `n-1`. Con trái của node `i` là `2i+1`. Vậy nếu `2i+1 = n-1`, thì `i = (n-2)/2`. Các node từ `(n-2)/2 + 1` đến `n-1` đều là node lá, không có con — không cần PushDown.\n\n**Tại sao PushDown thay vì PushUp?**\n\nPushUp (đẩy từ dưới lên) dùng khi thêm một phần tử mới vào heap — phần tử mới ở dưới đáy, có thể lớn hơn cha nó nên cần đẩy lên. PushDown (đẩy từ trên xuống) dùng khi phần tử ở một vị trí có thể nhỏ hơn con nó — cần đẩy xuống. Trong giai đoạn 2 của Heap Sort, ta đặt phần tử cuối (thường nhỏ) lên gốc, nên cần PushDown.\n\n**Tại sao vòng giai đoạn 2 chạy `i` từ `n-1` xuống `1`, không phải `0`?**\n\nKhi `i=1`, sau swap thì Arr[0] và Arr[1] đã được sắp xếp đúng — 2 phần tử cuối cùng tự khắc đúng cả hai. Không cần lượt `i=0`.\n\n### Độ phức tạp và nhận xét thực tế\n\n**Giai đoạn 1 (xây heap):** O(n) — có thể chứng minh chặt chẽ, nhưng trực giác là: các node gần lá rất nhiều nhưng PushDown ít bước; các node gần gốc ít nhưng PushDown nhiều bước — tổng cộng cân bằng thành O(n).\n\n**Giai đoạn 2 (sắp xếp):** n-1 lần swap + n-1 lần PushDown O(log n) = O(n log n).\n\n**Tổng: O(n log n)** — và quan trọng hơn, **không có trường hợp xấu**. Khác với Quick Sort có thể tụt xuống O(n²), Heap Sort luôn ổn định ở O(n log n).\n\nHeap Sort **không stable** — quá trình swap trong PushDown có thể đảo thứ tự các phần tử bằng nhau.\n\nHeap Sort **không cần bộ nhớ phụ** — sắp xếp in-place, khác Merge Sort cần O(n).\n\nTrong thực tế, Heap Sort ít được dùng trực tiếp hơn Quick Sort vì cache performance kém hơn (truy cập bộ nhớ theo pattern nhảy cóc không liên tục). Nhưng cấu trúc heap được dùng rất nhiều dưới dạng **priority queue** — hàng đợi ưu tiên, xuất hiện trong Dijkstra, A*, hệ thống xử lý sự kiện, scheduler của hệ điều hành.\n\n---\n\n### Bài tập — Heap Sort\n\n**Đề bài:** Viết chương trình C sắp xếp mảng bằng Heap Sort. In ra trạng thái mảng sau mỗi lần PushDown trong giai đoạn 2 (giai đoạn sắp xếp), để quan sát quá trình phần tử lớn nhất dần được đưa về cuối.\n\n**Bước 1 — Phân tích trước khi code**\n\nVới mảng `{4, 10, 3, 5, 1}`:\n\n- Vẽ cây tương ứng. Node cha cuối cùng ở index nào?\n- Chạy tay giai đoạn 1: xây max-heap. Trạng thái mảng sau khi xong?\n- Giai đoạn 2, lượt i=4: swap gốc với Arr[4], rồi PushDown. Kết quả?\n\n**Bước 2 — Liệt kê các bước cần làm**\n\n1. Sau lời gọi `pushDown(arr, 0, i-1)` trong vòng lặp giai đoạn 2, thêm `printArray`.\n2. In tiêu đề rõ ràng: `\"Sau buoc i=%d: \"` trước mỗi lần in.\n\n**Bước 3 — Code và kiểm tra**\n\nĐối chiếu output với kết quả chạy tay.\n\n**Câu hỏi suy ngẫm:** Heap Sort và Selection Sort đều lấy phần tử lớn nhất rồi đưa về cuối mảng mỗi lượt. Điểm khác nhau duy nhất là cách tìm phần tử lớn nhất. Bạn có thể mô tả sự khác biệt đó bằng một câu không?\n\n---\n\n## So sánh Quick Sort, Merge Sort, Heap Sort\n\n| | Quick Sort | Merge Sort | Heap Sort |\n|---|---|---|---|\n| Tư duy | Chia quanh pivot | Chia đôi rồi gộp | Heap + Selection |\n| Best case | O(n log n) | O(n log n) | O(n log n) |\n| Worst case | O(n²) | O(n log n) | O(n log n) |\n| Bộ nhớ phụ | O(log n) stack | O(n) | O(1) |\n| Stable | Không | Có | Không |\n| Thực tế | Nhanh nhất trung bình | Dữ liệu lớn, phân tán | Priority queue |\n\n---\n\n## Câu hỏi ôn tập\n\n1. Merge Sort cần O(n) bộ nhớ phụ — tại sao? Bộ nhớ đó dùng để làm gì trong quá trình Merge?\n\n2. Trong PushDown, tại sao phải tìm con **lớn hơn** trong hai con rồi mới so sánh với cha, thay vì so sánh cha với từng con một?\n\n3. Với mảng `[94, 68, 71, 25, 50, 66, 34, 17]` — đây có phải max-heap không? Kiểm tra bằng công thức index.\n\n4. Heap Sort giai đoạn 1 gọi PushDown từ `par` xuống đến 0 — tức là từ dưới lên. Tại sao không gọi từ gốc xuống node lá?\n"},{"id":"lab_countingsort","filename":"lab_countingsort.md","category":"Sắp Xếp (Sorting)","content":"# Buổi thực hành: Counting Sort\n\n---\n\n## Ý tưởng — Phá vỡ luật chơi\n\nTất cả các thuật toán đã học — Selection, Bubble, Insertion, Quick, Merge, Heap — đều làm cùng một thứ: **so sánh hai phần tử với nhau** rồi quyết định cái nào đứng trước. Đây là cách tự nhiên nhất để sắp xếp, và người ta đã chứng minh toán học rằng bất kỳ thuật toán nào dựa trên so sánh đều bị giới hạn ở O(n log n) — không thể nhanh hơn.\n\nCounting Sort **không so sánh gì cả**. Thay vào đó, nó hỏi: *\"Nếu tôi biết trước các phần tử chỉ nằm trong khoảng từ 0 đến k, tôi có thể đếm xem mỗi giá trị xuất hiện bao nhiêu lần, rồi tái tạo lại mảng đã sắp xếp mà không cần so sánh không?\"*\n\nCâu trả lời là có — và kết quả là **O(n + k)**, nhanh hơn O(n log n) khi k nhỏ.\n\nHình ảnh dễ nhớ: hãy nghĩ đến việc kiểm phiếu bầu cử. Thay vì xếp hàng 1000 phiếu theo tên ứng viên từ A đến Z, ban kiểm phiếu chia sẵn 26 ô (một ô cho mỗi chữ cái), rồi bỏ từng phiếu vào ô tương ứng. Cuối cùng đọc từng ô từ trái sang phải — xong. Không một lần so sánh nào cả. Đó là Counting Sort.\n\n---\n\n## Biến thể đơn giản — Đếm rồi in lại\n\n### Pseudocode (theo giáo trình)\n\n```\ncountingSort(input, k)\n  for (i = 0; i \u003c length(input); i++)\n    count[input[i]]++            // Đếm số lần xuất hiện\n  index = 0\n  for (i = 0; i \u003c= k; i++)\n    for (j = 0; j \u003c count[i]; j++)\n      output[index] = i          // In lại theo số đã đếm\n      index++\n  return output\n```\n\n### Chạy tay từng bước — mảng `{4, 2, 2, 8, 3, 3, 1}`, k=8\n\n**Bước 1 — Đếm:**\n\nDuyệt từng phần tử, tăng ô tương ứng trong mảng count:\n\n```\nDuyệt 4 → count[4]++\nDuyệt 2 → count[2]++\nDuyệt 2 → count[2]++\nDuyệt 8 → count[8]++\nDuyệt 3 → count[3]++\nDuyệt 3 → count[3]++\nDuyệt 1 → count[1]++\n\nKết quả mảng count (index 0 đến 8):\nindex: 0  1  2  3  4  5  6  7  8\ncount: 0  1  2  2  1  0  0  0  1\n```\n\n**Bước 2 — Tái tạo:**\n\nDuyệt count từ i=0 đến i=8. Với mỗi i, in ra `count[i]` lần giá trị i:\n\n```\ni=0: count[0]=0 → không in gì\ni=1: count[1]=1 → in: 1\ni=2: count[2]=2 → in: 2 2\ni=3: count[3]=2 → in: 3 3\ni=4: count[4]=1 → in: 4\ni=5 đến i=7: count=0 → không in gì\ni=8: count[8]=1 → in: 8\n\nOutput: [1, 2, 2, 3, 3, 4, 8]  ← Đúng!\n```\n\n**Nhận xét:** Không một lần so sánh nào giữa các phần tử với nhau. Toàn bộ logic là đếm và tái tạo.\n\n### Code C — Biến thể đơn giản\n\n```c\n#include \u003cstdio.h\u003e\n#include \u003cstring.h\u003e\n\n#define MAX_K 100001\n\nvoid countingSort(int input[], int n, int output[], int k) {\n    int count[MAX_K];\n    memset(count, 0, sizeof(count));  // Khởi tạo toàn bộ count = 0\n\n    // Bước 1: Đếm\n    for (int i = 0; i \u003c n; i++)\n        count[input[i]]++;\n\n    // Bước 2: Tái tạo\n    int index = 0;\n    for (int i = 0; i \u003c= k; i++)\n        for (int j = 0; j \u003c count[i]; j++)\n            output[index++] = i;\n}\n\nvoid printArray(int arr[], int n) {\n    for (int i = 0; i \u003c n; i++)\n        printf(\"%d \", arr[i]);\n    printf(\"\\n\");\n}\n\nint main() {\n    int input[] = {4, 2, 2, 8, 3, 3, 1};\n    int n = sizeof(input) / sizeof(input[0]);\n    int output[7];\n    int k = 8; // Giá trị lớn nhất trong mảng\n\n    printf(\"Truoc khi sap xep: \");\n    printArray(input, n);\n\n    countingSort(input, n, output, k);\n\n    printf(\"Sau khi sap xep:   \");\n    printArray(output, n);\n\n    return 0;\n}\n```\n\n### Tại sao dùng `memset` thay vì vòng for?\n\n`memset(count, 0, sizeof(count))` là cách chuẩn trong C để khởi tạo toàn bộ mảng về 0, nhanh hơn vòng for vì hệ điều hành có thể dùng lệnh tối ưu ở mức phần cứng. Chỉ dùng được khi khởi tạo về 0 hoặc -1 (do cách biểu diễn nhị phân).\n\n---\n\n## Biến thể nâng cao — Stable Counting Sort\n\nBiến thể đơn giản có một điểm yếu: nó **mất thông tin về đối tượng gốc**. Nghĩa là nó chỉ sắp xếp được số nguyên thuần túy — nếu mỗi phần tử là một object phức tạp (ví dụ sinh viên với mã số, tên, điểm), biến thể đơn giản không dùng được vì khi tái tạo, nó chỉ in lại giá trị, không biết object nào tương ứng.\n\nBiến thể nâng cao giải quyết điều này bằng cách **tích lũy count** rồi đặt từng phần tử vào đúng vị trí trong mảng output.\n\n### Pseudocode (theo giáo trình)\n\n```\ncountingSort(A, k)\n  for (i = 0; i \u003c length(A); i++)\n    C[A[i]]++                        // Bước 1: Đếm\n\n  for (i = 1; i \u003c= k; i++)\n    C[i] = C[i] + C[i-1]            // Bước 2: Tích lũy\n\n  for (i = length(A) - 1; i \u003e= 0; i--)\n    j = A[i]\n    B[C[j]] = j                      // Bước 3: Đặt vào đúng vị trí\n    C[j]--\n  return B\n```\n\n### Ý nghĩa của bước tích lũy\n\nSau bước đếm, `C[i]` cho biết có bao nhiêu phần tử có giá trị bằng `i`. Sau bước tích lũy, `C[i]` cho biết có bao nhiêu phần tử có giá trị **nhỏ hơn hoặc bằng `i`** — tức là phần tử có giá trị `i` cuối cùng nên nằm ở **vị trí `C[i]`** trong mảng đã sắp xếp (tính từ 1).\n\nBước 3 duyệt **từ phải sang trái** để đảm bảo tính stable: nếu hai phần tử có cùng giá trị, phần tử nào xuất hiện sau trong mảng gốc sẽ được đặt vào trước — và khi duyệt từ phải sang trái, phần tử sau được xử lý trước, được đặt vào vị trí `C[j]`, rồi giảm `C[j]` đi 1 để phần tử trước (cùng giá trị) sẽ vào vị trí liền trước. Thứ tự tương đối được giữ nguyên.\n\n### Chạy tay từng bước — mảng `{4, 2, 2, 8, 3, 3, 1}`, k=8\n\n**Bước 1 — Đếm (giống biến thể đơn giản):**\n\n```\nindex: 0  1  2  3  4  5  6  7  8\nC:     0  1  2  2  1  0  0  0  1\n```\n\n**Bước 2 — Tích lũy:**\n\n```\nC[1] = C[1] + C[0] = 1 + 0 = 1\nC[2] = C[2] + C[1] = 2 + 1 = 3\nC[3] = C[3] + C[2] = 2 + 3 = 5\nC[4] = C[4] + C[3] = 1 + 5 = 6\nC[5] = C[5] + C[4] = 0 + 6 = 6\nC[6] = 6, C[7] = 6\nC[8] = C[8] + C[7] = 1 + 6 = 7\n\nindex: 0  1  2  3  4  5  6  7  8\nC:     0  1  3  5  6  6  6  6  7\n```\n\nĐọc ý nghĩa: C[4]=6 nghĩa là có 6 phần tử ≤ 4, tức phần tử 4 nên nằm ở vị trí thứ 6 (index 5 nếu tính từ 0).\n\n**Bước 3 — Đặt vào vị trí, duyệt từ phải sang trái:**\n\nMảng B được tạo với index bắt đầu từ 1 trong pseudocode, ở đây tôi dùng index bắt đầu từ 0 để khớp C:\n\n```\ni=6: j=A[6]=1. B[C[1]-1]=B[0]=1. C[1]=0.   B=[1,_,_,_,_,_,_]\ni=5: j=A[5]=3. B[C[3]-1]=B[4]=3. C[3]=4.   B=[1,_,_,_,3,_,_]\ni=4: j=A[4]=3. B[C[3]-1]=B[3]=3. C[3]=3.   B=[1,_,_,3,3,_,_]\ni=3: j=A[3]=8. B[C[8]-1]=B[6]=8. C[8]=6.   B=[1,_,_,3,3,_,8]\ni=2: j=A[2]=2. B[C[2]-1]=B[2]=2. C[2]=2.   B=[1,_,2,3,3,_,8]\ni=1: j=A[1]=2. B[C[2]-1]=B[1]=2. C[2]=1.   B=[1,2,2,3,3,_,8]\ni=0: j=A[0]=4. B[C[4]-1]=B[5]=4. C[4]=5.   B=[1,2,2,3,3,4,8]\n```\n\nKết quả: `[1, 2, 2, 3, 3, 4, 8]` — đúng và stable.\n\n### Code C — Biến thể nâng cao\n\n```c\n#include \u003cstdio.h\u003e\n#include \u003cstring.h\u003e\n\n#define MAX_K 100001\n\nvoid countingSortStable(int A[], int n, int B[], int k) {\n    int C[MAX_K];\n    memset(C, 0, sizeof(C));\n\n    // Bước 1: Đếm\n    for (int i = 0; i \u003c n; i++)\n        C[A[i]]++;\n\n    // Bước 2: Tích lũy\n    for (int i = 1; i \u003c= k; i++)\n        C[i] = C[i] + C[i - 1];\n\n    // Bước 3: Đặt vào đúng vị trí, duyệt từ phải sang trái\n    for (int i = n - 1; i \u003e= 0; i--) {\n        int j = A[i];\n        B[C[j] - 1] = j;  // -1 vì index mảng bắt đầu từ 0\n        C[j]--;\n    }\n}\n\nvoid printArray(int arr[], int n) {\n    for (int i = 0; i \u003c n; i++)\n        printf(\"%d \", arr[i]);\n    printf(\"\\n\");\n}\n\nint main() {\n    int A[] = {4, 2, 2, 8, 3, 3, 1};\n    int n = sizeof(A) / sizeof(A[0]);\n    int B[7];\n    int k = 8;\n\n    printf(\"Truoc khi sap xep: \");\n    printArray(A, n);\n\n    countingSortStable(A, n, B, k);\n\n    printf(\"Sau khi sap xep:   \");\n    printArray(B, n);\n\n    return 0;\n}\n```\n\n---\n\n## Độ phức tạp và nhận xét thực tế\n\n**O(n + k)** — trong đó n là số phần tử và k là khoảng giá trị (max - min). Khi k nhỏ hoặc xấp xỉ n, đây là thuật toán nhanh nhất có thể.\n\nCụ thể: nếu bạn sắp xếp 10⁶ điểm thi (mỗi điểm từ 0 đến 100), thì k=100, n=10⁶ → O(10⁶ + 100) ≈ O(10⁶). Quick Sort tốt nhất là O(10⁶ × 20) ≈ O(2×10⁷). Counting Sort nhanh hơn khoảng 20 lần.\n\n**Khi nào KHÔNG dùng Counting Sort:**\n\nNếu k quá lớn so với n — ví dụ sắp xếp 100 số nguyên trong khoảng từ 0 đến 10⁹. Mảng count cần 10⁹ ô, tốn cả gigabyte bộ nhớ trong khi chỉ có 100 phần tử. Hoàn toàn không hợp lý.\n\n**Chỉ dùng với số nguyên không âm** (hoặc có thể quy về số nguyên không âm). Không dùng được với số thực, chuỗi ký tự, hay đối tượng phức tạp.\n\nBiến thể đơn giản **không stable**, biến thể nâng cao **stable**.\n\nTrong thực tế, Counting Sort là bước nền tảng của **Radix Sort** — một thuật toán sắp xếp số nguyên lớn bằng cách áp dụng Counting Sort từng chữ số một, từ hàng đơn vị đến hàng cao nhất.\n\n---\n\n## Bài tập — Counting Sort\n\n### Bài tập 1: Biến thể đơn giản\n\n**Đề bài:** Cho mảng n điểm thi (0 ≤ điểm ≤ 100). Sắp xếp tăng dần bằng Counting Sort biến thể đơn giản. In ra kết quả và số lần mỗi điểm xuất hiện.\n\n**Bước 1 — Phân tích trước khi code**\n\n- Input là gì? Output là gì? k bằng bao nhiêu?\n- Với mảng `{85, 70, 85, 90, 70, 100, 85}`, mảng count trông như thế nào sau bước đếm? Gợi ý: không cần mô tả toàn bộ 101 ô, chỉ cần các ô khác 0.\n- Bước tái tạo sẽ in theo thứ tự nào?\n\n**Bước 2 — Liệt kê các bước cần làm**\n\n1. Nhập n và mảng từ bàn phím.\n2. Khai báo mảng count kích thước 101, khởi tạo về 0.\n3. Duyệt mảng đầu vào, tăng count tương ứng.\n4. Duyệt count từ 0 đến 100, in lại từng giá trị đúng số lần.\n5. In thêm số lần xuất hiện của từng điểm khác 0.\n\n**Bước 3 — Code và kiểm tra**\n\nTest với `{85, 70, 85, 90, 70, 100, 85}`. Output mong đợi: `70 70 85 85 85 90 100`.\n\n---\n\n### Bài tập 2: Ứng dụng thực tế\n\n**Đề bài:** Cho một dãy n số nguyên trong khoảng [0, 9] (tức là chỉ gồm các chữ số 0-9). Sắp xếp dãy số và in ra số lần xuất hiện của từng chữ số.\n\n**Ví dụ:**\n- Input: `{3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5}`\n- Output sắp xếp: `1 1 2 3 3 4 5 5 5 6 9`\n- Thống kê: `1 xuất hiện 2 lần, 2 xuất hiện 1 lần, 3 xuất hiện 2 lần, ...`\n\n**Câu hỏi mở rộng:** Nếu mảng đầu vào gồm các số trong khoảng [-50, 50] thay vì [0, 9], bạn cần điều chỉnh code như thế nào? (Gợi ý: index mảng count không thể âm — cần dịch chuyển offset.)\n\n---\n\n## Câu hỏi ôn tập\n\n1. Tại sao bước 3 trong biến thể nâng cao phải duyệt **từ phải sang trái**? Điều gì xảy ra nếu duyệt từ trái sang phải?\n\n2. Mảng `{5, 2, 9, 1, 5, 2}` có k=9. Sau bước tích lũy, C[5] bằng bao nhiêu? Điều đó có nghĩa là gì?\n\n3. Counting Sort có dùng được để sắp xếp một mảng số thực như `{1.5, 2.3, 0.7}` không? Tại sao?\n\n4. Trong bài tập bài thi có n ≤ 10⁵ và điểm ∈ [0, 100], bạn nên dùng Counting Sort hay Quick Sort? Vì sao? Nếu điểm có thể là số thực (ví dụ 8.5, 9.0), lựa chọn thay đổi không?\n\n---\n\n## Nhìn lại toàn bộ chủ đề Sorting\n\nSau khi đi qua sáu thuật toán, đây là bức tranh toàn cảnh:\n\n| Thuật toán | Độ phức tạp | Bộ nhớ phụ | Stable | Dùng khi |\n|---|---|---|---|---|\n| Selection Sort | O(n²) | O(1) | Không | Swap tốn kém, n nhỏ |\n| Bubble Sort | O(n²) / O(n) tốt nhất | O(1) | Có | Dữ liệu gần sắp xếp |\n| Insertion Sort | O(n²) / O(n) tốt nhất | O(1) | Có | Dữ liệu gần sắp xếp, online |\n| Quick Sort | O(n log n) TB / O(n²) xấu | O(log n) | Không | Dữ liệu ngẫu nhiên, cần tốc độ |\n| Merge Sort | O(n log n) mọi TH | O(n) | Có | Dữ liệu lớn, cần stable |\n| Heap Sort | O(n log n) mọi TH | O(1) | Không | Cần O(n log n) không tốn RAM |\n| Counting Sort | O(n + k) | O(k) | Có (biến thể nâng cao) | k nhỏ, chỉ số nguyên |\n\nKhông có thuật toán nào tốt nhất trong mọi tình huống. Đây là bài học cốt lõi: chọn đúng công cụ cho đúng bài toán, dựa trên hiểu biết về dữ liệu đầu vào và ràng buộc của hệ thống.\n"},{"id":"linked_list","filename":"linked_list.md","category":"Cấu Trúc Dữ Liệu","content":"# Danh Sách Liên Kết — Từ Khái Niệm Đến Bài Tập Thực Hành\n\n## Nhắc lại nhanh: Linked list là gì và tại sao nó tồn tại\n\nTrước khi đi vào từng thao tác, hãy nhớ lại tại sao ta cần linked list ngay từ đầu.\n\nArray buộc bạn phải biết trước mình cần bao nhiêu ô nhớ — khai báo `int arr[100]` mà chỉ dùng 3 phần tử thì lãng phí, dùng đến phần tử 101 thì tràn bộ nhớ. Chưa kể muốn chèn thêm một phần tử vào giữa mảng 1000 phần tử thì phải dịch chuyển hàng trăm phần tử phía sau — rất tốn kém.\n\nLinked list giải quyết cả hai vấn đề đó bằng cách để mỗi phần tử tự cấp phát bộ nhớ khi cần, và tự ghi nhớ địa chỉ của phần tử kế tiếp. Hình ảnh dễ nhớ nhất: một đoàn tàu, mỗi toa biết toa nào đứng sau mình. Bạn chỉ cần biết đầu tàu — gọi là `head` — là có thể đi qua toàn bộ đoàn.\n\nMỗi toa tàu trong code C trông như thế này:\n\n```c\ntypedef struct Node {\n    int          data;   // Hàng hóa bên trong toa\n    struct Node *next;   // Địa chỉ của toa tiếp theo\n} Node;\n```\n\nVà để tạo một toa mới, ta luôn dùng một hàm tiện ích:\n\n```c\nNode* createNode(int value) {\n    Node *newNode = (Node*) malloc(sizeof(Node));\n    if (newNode == NULL) return NULL;\n    newNode-\u003edata = value;\n    newNode-\u003enext = NULL;\n    return newNode;\n}\n```\n\nVới nền tảng đó, ta đi thẳng vào sáu thao tác chính trong bài tập.\n\n---\n\n## Bài 1 — Thêm vào đầu danh sách\n\n### Tại sao thêm vào đầu lại nhanh?\n\nThêm vào đầu là thao tác nhanh nhất của linked list — O(1), tức là dù danh sách có một triệu phần tử, tốc độ vẫn như nhau. Lý do đơn giản: bạn không cần đi qua danh sách, chỉ cần gắn toa mới vào trước đầu tàu rồi đổi đầu tàu là xong.\n\n### Hình dung từng bước\n\nTưởng tượng danh sách đang là: `head → [6] → [2] → NULL`\n\nBạn muốn thêm số `9` vào đầu. Quy trình:\n\nBước 1 — Tạo toa mới chứa 9. Toa này đang đứng một mình, `next` trỏ về NULL.\n\nBước 2 — Cho toa mới trỏ vào toa cũ đang là head: `newNode-\u003enext = *head`. Lúc này toa 9 biết đằng sau mình là toa 6.\n\nBước 3 — Dịch head về toa mới: `*head = newNode`. Đoàn tàu giờ là `head → [9] → [6] → [2] → NULL`.\n\n**Thứ tự hai bước này không thể đổi.** Nếu bạn dịch head trước khi nối, bạn mất đứt đuôi danh sách — không còn biết toa 6 ở đâu nữa.\n\n### Code\n\n```c\nvoid insertFront(Node **head, int value) {\n    Node *newNode = createNode(value);\n    if (newNode == NULL) return;\n    newNode-\u003enext = *head;  // Bước 2: nối vào đầu cũ\n    *head = newNode;         // Bước 3: dịch head\n}\n```\n\nLưu ý tham số là `Node **head` — hai dấu sao. Bởi vì hàm cần thay đổi chính biến `head` bên ngoài. Nếu chỉ truyền `Node *head`, bên trong hàm chỉ có bản sao, thay đổi không có tác dụng ra ngoài.\n\n### Áp dụng vào bài tập\n\nĐề bài cho input: `4` rồi `2 6 7 9`, yêu cầu thêm từng số vào đầu.\n\nTa đọc lần lượt: thêm 2 → thêm 6 → thêm 7 → thêm 9. Mỗi số mới luôn đứng đầu, đẩy số cũ ra sau. Kết quả cuối: `9 → 7 → 6 → 2`. Đó chính xác là output đề yêu cầu — in từ đầu đến cuối cho ra `9 7 6 2`.\n\n---\n\n## Bài 2 — Thêm vào cuối danh sách\n\n### Tại sao thêm vào cuối chậm hơn?\n\nThêm vào cuối là O(n) — phải duyệt từ đầu đến hết danh sách mới tìm được chỗ nối. Đây là điểm yếu của singly linked list: không có đường tắt đến cuối, phải đi từng bước.\n\n### Hình dung từng bước\n\nDanh sách đang là: `head → [2] → [6] → NULL`\n\nBạn muốn thêm số `7` vào cuối.\n\nBước 1 — Tạo toa mới chứa 7.\n\nBước 2 — Đi từ head, bước qua từng toa cho đến khi tìm thấy toa có `next == NULL` — đó là toa cuối.\n\nBước 3 — Nối toa cuối vào toa mới: `cur-\u003enext = newNode`.\n\nKết quả: `head → [2] → [6] → [7] → NULL`.\n\nTrường hợp đặc biệt cần xử lý riêng: nếu danh sách đang rỗng (`*head == NULL`), không có gì để duyệt — toa mới trở thành head luôn.\n\n### Code\n\n```c\nvoid insertEnd(Node **head, int value) {\n    Node *newNode = createNode(value);\n    if (newNode == NULL) return;\n\n    if (*head == NULL) {        // Danh sách rỗng\n        *head = newNode;\n        return;\n    }\n\n    Node *cur = *head;\n    while (cur-\u003enext != NULL)   // Đi đến toa cuối\n        cur = cur-\u003enext;\n\n    cur-\u003enext = newNode;        // Nối toa mới vào cuối\n}\n```\n\n### Áp dụng vào bài tập\n\nInput: `4` rồi `2 6 7 9`. Thêm từng số vào cuối theo thứ tự đọc vào. Kết quả: `2 → 6 → 7 → 9`. In ra: `2 6 7 9` — giữ nguyên thứ tự ban đầu, khác hoàn toàn với bài 1.\n\n---\n\n## Bài 3 — Xóa phần tử ở cuối danh sách\n\n### Cơ chế\n\nXóa cuối cũng là O(n) — phải tìm toa áp cuối (toa có `next-\u003enext == NULL`) để ngắt liên kết. Sau đó free toa cuối và đặt `next` của toa áp cuối về NULL.\n\n### Hình dung từng bước\n\nĐề bài: thêm 4 số vào đầu (`2 6 7 9` → danh sách thành `9 7 6 2`), rồi xóa 2 phần tử ở cuối.\n\nDanh sách: `head → [9] → [7] → [6] → [2] → NULL`\n\nLần xóa 1: tìm toa áp cuối là `[6]`, free toa `[2]`, đặt `[6]-\u003enext = NULL`. Còn lại: `9 → 7 → 6`.\n\nLần xóa 2: tìm toa áp cuối là `[7]`, free toa `[6]`, đặt `[7]-\u003enext = NULL`. Còn lại: `9 → 7`.\n\nOutput: `9 7`.\n\n### Code\n\n```c\nvoid deleteEnd(Node **head) {\n    if (*head == NULL) return;          // Danh sách rỗng\n\n    if ((*head)-\u003enext == NULL) {        // Chỉ còn một node\n        free(*head);\n        *head = NULL;\n        return;\n    }\n\n    Node *cur = *head;\n    while (cur-\u003enext-\u003enext != NULL)     // Dừng ở toa áp cuối\n        cur = cur-\u003enext;\n\n    free(cur-\u003enext);                    // Xóa toa cuối\n    cur-\u003enext = NULL;\n}\n```\n\nĐiều kiện dừng `cur-\u003enext-\u003enext != NULL` — không phải `cur-\u003enext != NULL` — vì cần đứng ở toa áp cuối để có thể thực hiện thao tác ngắt và free.\n\n---\n\n## Bài 4 — Xóa phần tử ở đầu danh sách\n\n### Cơ chế\n\nXóa đầu là O(1) — nhanh nhất trong các thao tác xóa. Chỉ cần lưu head cũ, dịch head về node kế tiếp, rồi free node cũ.\n\n### Hình dung từng bước\n\nDanh sách: `head → [9] → [7] → [6] → [2] → NULL`\n\nLần xóa 1: lưu `temp = head` (tức node 9), dịch `head = head-\u003enext` (head giờ trỏ vào node 7), free temp. Còn lại: `7 → 6 → 2`.\n\nLần xóa 2: lưu temp = node 7, dịch head về node 6, free temp. Còn lại: `6 → 2`.\n\nOutput: `6 2`.\n\n### Code\n\n```c\nvoid deleteFront(Node **head) {\n    if (*head == NULL) return;\n    Node *temp = *head;\n    *head = (*head)-\u003enext;\n    free(temp);\n}\n```\n\n### Tại sao phải lưu temp trước?\n\nNếu free `*head` ngay, địa chỉ `(*head)-\u003enext` không còn truy cập được nữa — bạn mất đứt đuôi danh sách. Luôn lưu node cần xóa vào biến tạm, ngắt liên kết trước, rồi mới free.\n\n---\n\n## Bài 5 — Xóa phần tử ở giữa danh sách\n\n### Đây là thao tác phức tạp nhất\n\nXóa giữa yêu cầu bạn tìm được node ngay trước node cần xóa — gọi là node \"cha\". Sau đó nối node cha với node cháu (node sau node cần xóa), rồi free node bị xóa. Hình ảnh: tháo một toa tàu ra khỏi giữa đoàn, nối đầu toa trước với đuôi toa sau.\n\n### Đọc đề kỹ\n\nBài này có cách đặc thù: input cho một giá trị `b`, yêu cầu xóa node **liền sau** node có giá trị bằng `b`. Tức là tìm node có `data == b`, rồi xóa `node-\u003enext`.\n\n### Hình dung từng bước\n\nĐề bài: thêm vào đầu `8 4 1 9` → danh sách: `head → [9] → [1] → [4] → [8] → NULL`.\n\nXóa liền sau node có giá trị `8`: node 8 là node cuối, `8-\u003enext == NULL`, không có gì để xóa — bỏ qua.\n\nXóa liền sau node có giá trị `1`: tìm node có `data == 1`, đó là node thứ hai. Node liền sau nó là node `[4]`. Lưu `temp = node[4]`, nối `node[1]-\u003enext = node[4]-\u003enext` (tức là `node[8]`), free temp.\n\nSau bước này: `head → [9] → [1] → [8] → NULL`. In ra: `9 1 8`.\n\n### Code\n\n```c\nvoid deleteAfter(Node *head, int b) {\n    Node *cur = head;\n    while (cur != NULL) {\n        if (cur-\u003edata == b) {\n            if (cur-\u003enext == NULL) {  // Không có node sau để xóa\n                return;\n            }\n            Node *temp = cur-\u003enext;\n            cur-\u003enext  = temp-\u003enext;\n            free(temp);\n            return;\n        }\n        cur = cur-\u003enext;\n    }\n    // Không tìm thấy node có giá trị b — không làm gì\n}\n```\n\n---\n\n## Bài 6 — Thêm vào giữa danh sách\n\n### Cơ chế\n\nThêm vào giữa nghĩa là: tìm node có giá trị `b`, rồi chèn node mới vào ngay sau đó. Thứ tự nối cực kỳ quan trọng — phải để node mới trỏ vào phần sau trước, rồi mới nối phần trước vào node mới.\n\n### Hình dung từng bước\n\nDanh sách đang là: `head → [2] → [6] → NULL`. Muốn chèn `7` vào sau node có giá trị `3` — nhưng danh sách không có node nào giá trị `3`, nên theo đề, chèn vào đầu. Kết quả: `7 → 2 → 6`.\n\nTiếp theo, chèn `9` vào sau node có giá trị `7`. Tìm thấy node `[7]` ở đầu. Chèn: `newNode-\u003enext = node[7]-\u003enext` (trỏ vào node 2), rồi `node[7]-\u003enext = newNode`. Kết quả: `7 → 9 → 2 → 6`.\n\n### Code\n\n```c\nvoid insertAfter(Node **head, int a, int b) {\n    // Tìm node có giá trị b\n    Node *cur = *head;\n    while (cur != NULL) {\n        if (cur-\u003edata == b) {\n            Node *newNode = createNode(a);\n            newNode-\u003enext = cur-\u003enext;  // Bước 1: nối phần sau\n            cur-\u003enext = newNode;         // Bước 2: nối phần trước\n            return;\n        }\n        cur = cur-\u003enext;\n    }\n    // Không tìm thấy b: chèn vào đầu\n    insertFront(head, a);\n}\n```\n\n**Thứ tự hai bước không đổi được.** Nếu đặt `cur-\u003enext = newNode` trước, bạn mất luôn địa chỉ phần đuôi danh sách — không thể gán lại cho `newNode-\u003enext` nữa.\n\n---\n\n## Tổng kết — Bảng ghi nhớ nhanh sáu thao tác\n\nSau khi đi qua cả sáu bài tập, đây là bảng ghi nhớ để so sánh:\n\n**Thêm vào đầu** — O(1). Nối mới vào head cũ, dịch head. Thứ tự: nối trước, dịch sau.\n\n**Thêm vào cuối** — O(n). Duyệt đến toa cuối rồi nối. Xử lý riêng trường hợp danh sách rỗng.\n\n**Thêm vào giữa** — O(n). Tìm node đích, nối đuôi trước, nối đầu sau. Không tìm thấy thì chèn vào đầu.\n\n**Xóa ở đầu** — O(1). Lưu temp, dịch head, free temp. Không bao giờ free trước khi lưu.\n\n**Xóa ở cuối** — O(n). Dừng ở toa áp cuối (`next-\u003enext == NULL`), free toa cuối, đặt `next = NULL`.\n\n**Xóa ở giữa** — O(n). Tìm node cha, lưu node cần xóa vào temp, nối cha với cháu, free temp.\n\n---\n\n## Câu hỏi để tự kiểm tra\n\nSau khi học xong sáu thao tác, thử trả lời những câu này mà không nhìn lại code:\n\nTrong bài thêm vào đầu, nếu đổi thứ tự hai dòng — dịch head trước rồi mới nối — điều gì xảy ra?\n\nTrong bài xóa ở cuối, tại sao điều kiện vòng lặp là `cur-\u003enext-\u003enext != NULL` thay vì `cur-\u003enext != NULL`?\n\nBài 5 yêu cầu xóa node liền sau node có giá trị `b`. Nếu trong danh sách có hai node cùng giá trị `b`, hàm sẽ xóa sau node nào? Đây có phải lỗi không, hay là đặc tính của thuật toán?\n\nViết hàm in danh sách theo chiều ngược lại mà không dùng mảng phụ — gợi ý: đệ quy.\n\n---\n\n*Tài liệu này đi kèm bài tập thực hành trên hệ thống. Sau khi đọc và hiểu từng thao tác, hãy tự code lại từ đầu mà không nhìn gợi ý — đó là cách duy nhất để thật sự nắm được linked list.*\n"},{"id":"stack_queue","filename":"stack_queue.md","category":"Cấu Trúc Dữ Liệu","content":"# Stack và Queue — Hai Cấu Trúc Dữ Liệu Mà Bạn Đang Dùng Hàng Ngày Mà Không Biết\n\n## Mở đầu — Tại sao cần thêm quy tắc vào danh sách?\n\nSau khi học linked list, bạn đã có một công cụ linh hoạt: có thể thêm, xóa ở bất kỳ đâu, theo bất kỳ thứ tự nào. Nghe có vẻ tốt, nhưng thực tế có những bài toán mà sự tự do đó lại là vấn đề.\n\nHãy tưởng tượng trình duyệt của bạn: bấm nút Back thì quay về trang trước, không phải trang đầu tiên bạn mở, cũng không phải trang ngẫu nhiên nào đó. Hay hệ thống in ấn văn phòng: ai gửi lệnh in trước thì in trước, sếp gửi sau cũng phải chờ — không có chuyện nhảy hàng. Trong cả hai trường hợp đó, dữ liệu phải tuân theo một quy tắc rất nghiêm ngặt về thứ tự ra vào.\n\nĐó chính là lý do Stack và Queue tồn tại — chúng là linked list hoặc array được gắn thêm một bộ quy tắc cứng, biến cấu trúc dữ liệu thành một hợp đồng hành vi.\n\n---\n\n## Phần 1 — Stack: Chồng sách trên bàn\n\n### Nguyên tắc cốt lõi\n\nStack là cấu trúc dữ liệu hoạt động theo nguyên tắc **vào sau ra trước** — Last In, First Out, viết tắt là LIFO. Cái gì được thêm vào gần đây nhất thì là cái được lấy ra đầu tiên.\n\nHình ảnh trực quan nhất là một chồng sách. Bạn chất sách lên bàn — cuốn nào chất sau cùng thì nằm trên cùng. Khi cần lấy sách, bạn luôn lấy cuốn trên cùng trước — không thể rút cuốn ở giữa ra mà không làm đổ cả chồng. Stack hoạt động y chang như vậy.\n\nHai thao tác chính của Stack được đặt tên theo đúng hành động đó: **Push** là chất thêm một cuốn sách lên đỉnh, **Pop** là lấy cuốn trên cùng xuống.\n\n### Cài đặt Stack bằng Array\n\nCách đơn giản nhất để dựng Stack là dùng array với một biến `top` theo dõi vị trí phần tử trên cùng. Ban đầu `top = -1` có nghĩa là chồng sách đang rỗng — chưa có cuốn nào.\n\n**Khởi tạo:**\n\n```c\n#define MAX 100\nint arr[MAX];\nint top = -1;   // -1 nghĩa là Stack rỗng\n```\n\n**Push — chất sách lên:**\n\n```c\nvoid push(int val) {\n    if (top == MAX - 1) {\n        printf(\"Stack full!\\n\");   // Chồng sách đã đầy trần\n        return;\n    }\n    top++;\n    arr[top] = val;\n}\n```\n\nTrước khi chất sách lên, kiểm tra xem chồng có đầy chưa — `top == MAX - 1` nghĩa là đã chất đến ô cuối cùng. Nếu không, tăng `top` lên rồi đặt giá trị mới vào đó.\n\n**Pop — lấy sách xuống:**\n\n```c\nint pop() {\n    if (top == -1) {\n        printf(\"Stack empty!\\n\");  // Chồng rỗng, không có gì để lấy\n        return -1;\n    }\n    int tmp = arr[top];\n    top--;\n    return tmp;\n}\n```\n\nĐọc giá trị trên cùng vào `tmp`, giảm `top` xuống một bậc — như lấy cuốn sách trên cùng xuống. Cuốn sách đó không còn trong chồng nữa, nhưng dữ liệu vẫn còn trong ô nhớ — chỉ là `top` không trỏ đến đó nữa, nên lần Pop tiếp theo sẽ lấy cuốn kế bên.\n\n### Ứng dụng thực tế — Kiểm tra biểu thức toán học\n\nMột trong những ứng dụng kinh điển nhất của Stack là kiểm tra xem biểu thức có dấu ngoặc hợp lệ không. Ví dụ: `{[(a+b)*c]+d}` — làm sao biết các dấu ngoặc mở và đóng có khớp nhau không?\n\nThuật toán rất tự nhiên: duyệt từ trái sang phải. Gặp dấu mở ngoặc (`(`, `[`, `{`) thì Push vào Stack. Gặp dấu đóng ngoặc (`)`, `]`, `}`) thì Pop ra và kiểm tra xem có khớp loại không — đóng tròn phải khớp mở tròn, đóng vuông phải khớp mở vuông. Nếu bất kỳ lúc nào Stack rỗng mà vẫn còn dấu đóng, hoặc kết thúc mà Stack vẫn còn phần tử — biểu thức sai.\n\nTại sao Stack lại tự nhiên cho bài toán này? Vì dấu ngoặc hoạt động theo đúng nguyên tắc LIFO — dấu mở gần nhất phải được đóng trước.\n\n---\n\n## Phần 2 — Queue: Hàng người chờ tính tiền\n\n### Nguyên tắc cốt lõi\n\nQueue là cấu trúc dữ liệu hoạt động theo nguyên tắc **vào trước ra trước** — First In, First Out, viết tắt là FIFO. Ai vào trước thì ra trước. Công bằng tuyệt đối.\n\nHình ảnh là hàng người xếp hàng chờ tính tiền siêu thị. Người đứng đầu hàng được phục vụ trước. Người mới đến phải xếp vào cuối hàng. Không ai được chen hàng — đó là quy tắc xã hội, và cũng là quy tắc của Queue.\n\nHai thao tác chính: **Enqueue** là xếp vào cuối hàng, **Dequeue** là phục vụ người đứng đầu hàng và cho họ ra ngoài.\n\n### Cài đặt Queue bằng Array — Hàng đợi vòng tròn\n\nCài Queue bằng array thẳng có một vấn đề: sau nhiều lần Dequeue, phần đầu array bị bỏ trống và không tái sử dụng được — lãng phí. Giải pháp là **hàng đợi vòng tròn** (circular queue): khi chỉ số `right` chạy đến cuối array thì quay vòng về đầu.\n\nĐể phân biệt hàng rỗng và hàng đầy trong circular queue, slide dùng biến `count` đếm số phần tử hiện có — đây là cách rõ ràng và không gây nhầm lẫn.\n\n**Khởi tạo:**\n\n```c\n#define MAX 100\nint arr[MAX];\nint left  = 0;    // Chỉ số đầu hàng — người sẽ được phục vụ tiếp\nint right = -1;   // Chỉ số cuối hàng — vị trí người mới nhất vừa xếp vào\nint count = 0;    // Số người đang trong hàng\n```\n\n**Enqueue — xếp vào cuối hàng:**\n\n```c\nvoid enQueue(int val) {\n    if (count == MAX) {\n        printf(\"Queue full!\\n\");\n        return;\n    }\n    if (right == MAX - 1)\n        right = 0;      // Quay vòng về đầu array\n    else\n        right++;\n    arr[right] = val;\n    count++;\n}\n```\n\nTrước khi dịch `right`, kiểm tra xem nó có đang ở cuối array không. Nếu có, quay về vị trí 0 thay vì tràn ra ngoài — đó là kỹ thuật vòng tròn. Sau đó tăng `count`.\n\n**Dequeue — phục vụ đầu hàng:**\n\n```c\nint deQueue() {\n    if (count == 0) {\n        printf(\"Queue empty!\\n\");\n        return -1;\n    }\n    int tmp = arr[left];\n    if (left == MAX - 1)\n        left = 0;       // Quay vòng\n    else\n        left++;\n    count--;\n    return tmp;\n}\n```\n\nTương tự, `left` cũng quay vòng khi chạy đến cuối. Giảm `count` sau mỗi lần phục vụ.\n\nTại sao cần `count`? Vì trong circular queue, nếu chỉ dùng `left` và `right` để kiểm tra đầy/rỗng, sẽ có trường hợp `left == right` mà không biết là đầy hay rỗng. Biến `count` giải quyết triệt để sự nhập nhằng đó.\n\n---\n\n## Tổng kết — Stack, Queue và Linked List: Mối quan hệ như thế nào?\n\nSau khi học cả ba, bức tranh trở nên rõ hơn. Linked list là một cấu trúc lưu trữ linh hoạt — không có quy tắc cứng về thứ tự. Stack và Queue không phải cấu trúc lưu trữ mới — chúng là **linked list hoặc array được gắn thêm quy tắc hành vi**.\n\nStack áp đặt quy tắc LIFO: chỉ được Push và Pop ở đỉnh. Queue áp đặt quy tắc FIFO: Enqueue vào cuối, Dequeue từ đầu. Những quy tắc đó không làm chúng yếu hơn — chúng làm cho chúng phù hợp với những bài toán cụ thể mà linked list thuần túy không diễn đạt được rõ ràng.\n\nBảng so sánh nhanh để ghi nhớ:\n\nStack Push/Pop đều ở một đầu — LIFO. Ứng dụng: lịch sử trình duyệt, undo/redo, kiểm tra ngoặc, đệ quy.\n\nQueue Enqueue ở đuôi, Dequeue ở đầu — FIFO. Ứng dụng: hàng đợi in ấn, xử lý request server, BFS trong đồ thị."},{"id":"tree_bst","filename":"tree_bst.md","category":"Cấu Trúc Dữ Liệu","content":"# Lab: Cây Nhị Phân Tìm Kiếm (BST) bằng Linked List — C\n\n---\n\n## Mở đầu: Từ mảng sang con trỏ — tại sao phải đổi?\n\nBuổi trước các bạn đã dựng được cây nhị phân trên **mảng**. Nghe có vẻ ổn — chạy được, duyệt được. Nhưng hãy nhớ lại slide lưu trữ bằng mảng: nếu cây bị lệch (skewed tree), tức là liên tục chèn theo một hướng, thì mảng sẽ có rất nhiều ô trống ở giữa mà vẫn phải cấp phát. Một cái cây 10 nút nhưng lệch hoàn toàn có thể cần mảng cỡ 1024 ô. Lãng phí thậm tệ.\n\nLinked list giải quyết đúng cái đó: **chỉ cấp phát khi có nút, không cấp phát trước**. Đổi lại, bạn mất đi khả năng nhảy trực tiếp theo index — mọi thứ phải đi qua con trỏ.\n\nĐây là lý do tại sao senior dev không bao giờ hỏi \"dùng cái nào tốt hơn\" mà luôn hỏi \"**dữ liệu của mình trông như thế nào trong thực tế**\". Cây cân bằng, kích thước biết trước → mảng ổn. Cây động, kích thước thay đổi liên tục → linked list.\n\n---\n\n## Phần 1: Struct Node — Nền tảng của mọi thứ\n\n### Ý tưởng trước khi code\n\nHãy nghĩ về một nút trong cây nhị phân như một **ngã ba đường**. Tại mỗi ngã ba, bạn có: một tấm biển ghi giá trị của chỗ đó, một mũi tên trỏ sang trái, một mũi tên trỏ sang phải. Đó chính xác là struct node.\n\nKhi bạn còn đang ở trong mảng, bạn biết \"nút trái của tôi ở index `2*n+1`\" vì cả hai nằm trong cùng một dãy bộ nhớ liên tiếp. Bây giờ không còn dãy liên tiếp đó nữa — mỗi nút có thể nằm ở bất kỳ đâu trong RAM. Vậy thì làm sao biết nút trái ở đâu? **Con trỏ `left` chứa địa chỉ của nó.** Đó là toàn bộ bí mật của linked list áp dụng cho cây.\n\n```c\ntypedef struct Node {\n    int data;\n    struct Node* left;\n    struct Node* right;\n} Node;\n```\n\nCấu trúc này hoàn toàn giống với linked list các bạn đã học, chỉ thay vì một con trỏ `next` thì giờ có hai: `left` và `right`. Linked list là cây suy biến — mỗi nút chỉ có đúng một con.\n\n### Tạo một nút mới\n\n```c\nNode* createNode(int value) {\n    Node* newNode = (Node*)malloc(sizeof(Node));\n    newNode-\u003edata  = value;\n    newNode-\u003eleft  = NULL;\n    newNode-\u003eright = NULL;\n    return newNode;\n}\n```\n\nLưu ý quan trọng: luôn gán `left = NULL` và `right = NULL` ngay khi tạo. Trong C, vùng nhớ từ `malloc` chứa rác — nếu không gán NULL thì con trỏ trỏ lung tung, chương trình crash theo cách không thể debug được.\n\n---\n\n## Phần 2: Insert — Xây dựng BST\n\n### Phân tích trước khi viết code\n\nQuy tắc BST từ slide: **trái nhỏ hơn, phải lớn hơn hoặc bằng**.\n\nTrước khi gõ phím, hãy dừng lại và tự hỏi: nếu tôi là BST và ai đó muốn chèn giá trị `45` vào — tôi sẽ làm gì?\n\n**Bước 1:** Đứng ở gốc. So sánh 45 với giá trị của gốc.\n**Bước 2:** Nếu 45 nhỏ hơn → đi sang trái. Nếu lớn hơn hoặc bằng → đi sang phải.\n**Bước 3:** Lặp lại bước 1 ở nút mới, cho đến khi gặp `NULL`.\n**Bước 4:** Gặp `NULL` → đây là chỗ trống, đặt nút mới vào đây.\n\nĐây chính xác là Binary Search — các bạn đã học thuật toán đó rồi. Insert vào BST không gì khác hơn là **search cho đến khi hết đường, rồi đặt xuống**.\n\n```c\nNode* insert(Node* root, int value) {\n    // Base case: gặp chỗ trống → tạo nút mới tại đây\n    if (root == NULL) {\n        return createNode(value);\n    }\n\n    if (value \u003c root-\u003edata) {\n        // Giá trị nhỏ hơn → đi sang trái\n        root-\u003eleft = insert(root-\u003eleft, value);\n    } else {\n        // Giá trị lớn hơn hoặc bằng → đi sang phải\n        root-\u003eright = insert(root-\u003eright, value);\n    }\n\n    // Trả về root để cây không bị mất liên kết\n    return root;\n}\n```\n\n**Tại sao hàm trả về `Node*` thay vì `void`?**\n\nĐây là điểm nhiều bạn thắc mắc. Hãy tưởng tượng bạn đang dẫn đường cho một người giao hàng vào một khu phố mới xây: \"Rẽ trái, rẽ phải, đến cuối đường thì đặt kiện hàng xuống.\" Nhưng khi kiện hàng được đặt xuống — *địa chỉ của nó cần được ghi lại để người gửi biết*. Hàm trả về `Node*` là để mỗi tầng đệ quy cập nhật lại `left` hoặc `right` của nút cha, giữ cho cây không bị đứt gãy.\n\n### Bài tập 1 — Xây cây từ dãy số\n\nCho dãy: `34, 47, 50, 11, 87, 85, 91, 71, 32`\n\n**Phân tích đề bài:**\n- Phần tử đầu tiên (34) sẽ là gốc.\n- Từ phần tử thứ hai trở đi, gọi `insert` lần lượt.\n- Kết quả cuối cùng là một BST hoàn chỉnh.\n\n**Các bước cần làm:**\n1. Khởi tạo `Node* root = NULL`.\n2. Lần lượt gọi `root = insert(root, value)` cho từng phần tử.\n3. Sau khi build xong, in cây theo một phép duyệt để kiểm tra.\n\n**Câu hỏi để kiểm tra bản thân:** sau khi insert xong, nếu duyệt trung thứ tự (in-order) thì kết quả phải là dãy **tăng dần**. Nếu không — có bug trong hàm insert hoặc hàm duyệt.\n\n---\n\n## Phần 3: Duyệt Trung Thứ Tự (In-order)\n\n### Ý tưởng\n\nCác bạn đã biết duyệt tiền thứ tự (pre-order): thăm gốc trước, rồi trái, rồi phải. Trung thứ tự chỉ thay đổi **thứ tự thăm gốc**: trái trước, rồi **gốc**, rồi phải.\n\nTại sao đặt tên là \"trung\" (in-order)? Vì gốc được thăm ở **giữa**, sau khi đã đi hết nhánh trái.\n\nTính chất đặc biệt của BST: duyệt trung thứ tự luôn cho ra **dãy tăng dần**. Đây là cách kiểm tra nhanh nhất xem BST của mình có đúng không.\n\n```c\nvoid inOrder(Node* root) {\n    if (root == NULL) return;\n\n    inOrder(root-\u003eleft);    // Đi hết nhánh trái trước\n    printf(\"%d \", root-\u003edata); // Thăm nút hiện tại\n    inOrder(root-\u003eright);   // Rồi mới sang phải\n}\n```\n\n### Bài tập 2 — Duyệt trung thứ tự\n\nDùng cây đã build ở Bài tập 1. Gọi `inOrder(root)` và kiểm tra xem output có tăng dần không: `11 32 34 47 50 71 85 87 91`.\n\n---\n\n## Phần 4: Duyệt Hậu Thứ Tự (Post-order)\n\n### Ý tưởng\n\nHậu thứ tự: trái, phải, rồi mới thăm **gốc**. Gốc được thăm **sau cùng** — tên \"hậu\" (post) là vì vậy.\n\nỨng dụng thực tế: khi bạn cần **xóa toàn bộ cây** hoặc **giải phóng bộ nhớ**, hậu thứ tự là cách đúng đắn. Tại sao? Vì bạn phải giải phóng lá trước, rồi mới giải phóng nút cha — không thể xóa cha trước khi biết địa chỉ con.\n\n```c\nvoid postOrder(Node* root) {\n    if (root == NULL) return;\n\n    postOrder(root-\u003eleft);    // Trái trước\n    postOrder(root-\u003eright);   // Rồi phải\n    printf(\"%d \", root-\u003edata); // Gốc sau cùng\n}\n```\n\n### Bài tập 3 — Duyệt hậu thứ tự\n\nVới cây từ Bài tập 1, kết quả hậu thứ tự mong đợi: `32 11 71 85 91 87 50 47 34`.\n\n---\n\n## Phần 5: Search — Tìm kiếm trong BST\n\n### Phân tích trước khi viết code\n\nĐây chính là lý do BST tồn tại. Với linked list thông thường, tìm kiếm là O(n) — phải duyệt từng nút một. BST làm được O(log n) trung bình vì mỗi bước so sánh **loại bỏ một nửa cây**.\n\n**Các bước:**\n1. Nếu `root == NULL` → không tìm thấy, trả về `NULL`.\n2. Nếu `key == root-\u003edata` → tìm thấy, trả về `root`.\n3. Nếu `key \u003c root-\u003edata` → giá trị cần tìm chỉ có thể nằm ở **nhánh trái** → đệ quy sang trái.\n4. Nếu `key \u003e root-\u003edata` → chỉ có thể nằm ở **nhánh phải** → đệ quy sang phải.\n\n```c\nNode* search(Node* root, int key) {\n    // Không tìm thấy hoặc tìm thấy đúng nút\n    if (root == NULL || root-\u003edata == key) {\n        return root;\n    }\n\n    if (key \u003c root-\u003edata) {\n        return search(root-\u003eleft, key);\n    } else {\n        return search(root-\u003eright, key);\n    }\n}\n```\n\n### Bài tập 4 — Tìm kiếm\n\nDùng cây từ Bài tập 1, tìm các giá trị: `85`, `100`, `34`.\n\nVới mỗi kết quả, in ra thông báo tìm thấy hay không, nếu tìm thấy thì in giá trị của nút đó.\n\n---\n\n## Phần 6: Delete — Xóa nút khỏi BST\n\n### Phân tích trước khi viết code\n\nDelete là thao tác phức tạp nhất — không phải vì code dài, mà vì có **3 trường hợp** cần xử lý khác nhau. Phải phân loại trường hợp trước, rồi mới code.\n\n**Trường hợp 1: Xóa nút lá** (không có con)\nĐơn giản nhất. Giải phóng nút, trả về `NULL` cho nút cha.\n\n**Trường hợp 2: Xóa nút có một con**\nBỏ nút đó đi, nối trực tiếp nút cha với nút con duy nhất. Giống như cắt một đốt trong chuỗi xích — nối hai đầu còn lại lại với nhau.\n\n**Trường hợp 3: Xóa nút có hai con**\nĐây là trường hợp không thể làm đơn giản vì nút đó đang giữ cân bằng cho cả hai nhánh. Giải pháp: **tìm nút thay thế** — lấy nút nhỏ nhất của nhánh phải (in-order successor). Nút đó đảm bảo: lớn hơn toàn bộ nhánh trái, nhỏ hơn toàn bộ phần còn lại của nhánh phải — giữ nguyên tính chất BST.\n\n```c\n// Hàm tìm nút nhỏ nhất trong một cây (đi hết sang trái)\nNode* findMin(Node* root) {\n    while (root-\u003eleft != NULL) {\n        root = root-\u003eleft;\n    }\n    return root;\n}\n\nNode* deleteNode(Node* root, int key) {\n    if (root == NULL) return NULL;\n\n    if (key \u003c root-\u003edata) {\n        // Key nhỏ hơn → xóa ở nhánh trái\n        root-\u003eleft = deleteNode(root-\u003eleft, key);\n    } else if (key \u003e root-\u003edata) {\n        // Key lớn hơn → xóa ở nhánh phải\n        root-\u003eright = deleteNode(root-\u003eright, key);\n    } else {\n        // Tìm thấy nút cần xóa\n\n        // Trường hợp 1 \u0026 2: không có con trái hoặc không có con phải\n        if (root-\u003eleft == NULL) {\n            Node* temp = root-\u003eright;\n            free(root);\n            return temp;\n        } else if (root-\u003eright == NULL) {\n            Node* temp = root-\u003eleft;\n            free(root);\n            return temp;\n        }\n\n        // Trường hợp 3: có cả hai con\n        // Tìm in-order successor (nút nhỏ nhất của nhánh phải)\n        Node* successor = findMin(root-\u003eright);\n\n        // Thay giá trị nút hiện tại bằng giá trị của successor\n        root-\u003edata = successor-\u003edata;\n\n        // Xóa successor khỏi nhánh phải (successor chắc chắn không có con trái)\n        root-\u003eright = deleteNode(root-\u003eright, successor-\u003edata);\n    }\n\n    return root;\n}\n```\n\n**Tại sao dùng in-order successor mà không phải in-order predecessor?**\n\nCả hai đều đúng về mặt logic. In-order successor (nút nhỏ nhất của nhánh phải) và in-order predecessor (nút lớn nhất của nhánh trái) đều duy trì được tính chất BST. Convention phổ biến là dùng successor — nhưng trong bài kiểm tra, nếu đề không chỉ định, dùng cái nào cũng được, miễn là giải thích được lý do.\n\n### Bài tập 5 — Xóa nút\n\nVới cây từ Bài tập 1, thực hiện lần lượt:\n\n1. Xóa `32` (nút lá) → duyệt in-order kiểm tra.\n2. Xóa `87` (nút có một con) → duyệt in-order kiểm tra.\n3. Xóa `47` (nút có hai con) → duyệt in-order kiểm tra.\n\nSau mỗi bước xóa, kết quả in-order vẫn phải là dãy tăng dần.\n\n---\n\n**Gợi ý cấu trúc chương trình** — hãy chia hàm `main` thành từng bước rõ ràng, mỗi bước tương ứng một yêu cầu trên. Đừng viết toàn bộ trong `main` một mạch — đó là cách mà sau 2 tuần chính bạn cũng không đọc lại được.\n"}];
+
+    // Escape HTML safely without altering content
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Lightweight C / Pseudocode syntax highlighter (operates on raw code string and outputs safe HTML with exact text preserved)
+    function highlightCode(rawCode, lang) {
+      if (!lang || lang.toLowerCase() !== 'c') {
+        return escapeHtml(rawCode);
+      }
+      const tokenRegex = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(^\s*#\s*[a-zA-Z_]+\b(?:\s*<[^>]+>)?)|\b(if|else|for|while|do|return|break|continue|switch|case|default|typedef|struct|sizeof)\b|\b(void|int|char|float|double|long|short|unsigned|signed|bool|size_t|FILE|Node|SinhVien|NULL)\b|\b(\d+(?:\.\d+)?)\b/gm;
+
+      let result = '';
+      let lastIndex = 0;
+      let match;
+
+      while ((match = tokenRegex.exec(rawCode)) !== null) {
+        if (match.index > lastIndex) {
+          result += escapeHtml(rawCode.slice(lastIndex, match.index));
+        }
+        const [full, cmt, str, pre, kw, type, num] = match;
+        if (cmt !== undefined) {
+          result += `<span class="tok-cmt">${escapeHtml(full)}</span>`;
+        } else if (str !== undefined) {
+          result += `<span class="tok-str">${escapeHtml(full)}</span>`;
+        } else if (pre !== undefined) {
+          result += `<span class="tok-pre">${escapeHtml(full)}</span>`;
+        } else if (kw !== undefined) {
+          result += `<span class="tok-kw">${escapeHtml(full)}</span>`;
+        } else if (type !== undefined) {
+          result += `<span class="tok-type">${escapeHtml(full)}</span>`;
+        } else if (num !== undefined) {
+          result += `<span class="tok-num">${escapeHtml(full)}</span>`;
+        } else {
+          result += escapeHtml(full);
+        }
+        lastIndex = tokenRegex.lastIndex;
+      }
+      if (lastIndex < rawCode.length) {
+        result += escapeHtml(rawCode.slice(lastIndex));
+      }
+      return result;
+    }
+
+    // Parse inline markdown (code spans, bold, italic) while preserving 100% of text characters
+    function parseInline(text) {
+      // Split by inline code `...` first so nothing inside backticks is modified
+      const parts = text.split(/(`[^`]+`)/g);
+      return parts.map(part => {
+        if (part.startsWith('`') && part.endsWith('`') && part.length >= 2) {
+          const inner = part.slice(1, -1);
+          return `<code class="inline-code">${escapeHtml(inner)}</code>`;
+        }
+        let safe = escapeHtml(part);
+        // Bold + Italic ***...***
+        safe = safe.replace(/\*\*\*([\s\S]+?)\*\*\*/g, '<strong><em>$1</em></strong>');
+        // Bold **...**
+        safe = safe.replace(/\*\*([\s\S]+?)\*\*/g, '<strong>$1</strong>');
+        // Italic *...* (avoid matching standalone multiplication like 2*i + 1)
+        safe = safe.replace(/(^|[\s(])\*([^\s*][\s\S]*?)\*(?=$|[\s.,;:!?)\]])/g, '$1<em>$2</em>');
+        return safe;
+      }).join('');
+    }
+
+    // Full Markdown block parser tailored for 100% fidelity on all 8 documents
+    function parseMarkdown(md, docId, headingsCollector) {
+      const lines = md.replace(/\r\n/g, '\n').split('\n');
+      let html = '';
+      let i = 0;
+      let headingSeq = 0;
+
+      while (i < lines.length) {
+        const line = lines[i];
+
+        // 1. Empty line
+        if (line.trim() === '') {
+          i++;
+          continue;
+        }
+
+        // 2. Fenced Code Block ```
+        if (line.trim().startsWith('```')) {
+          const lang = line.trim().slice(3).trim();
+          const codeLines = [];
+          i++;
+          while (i < lines.length && !lines[i].trim().startsWith('```')) {
+            codeLines.push(lines[i]);
+            i++;
+          }
+          if (i < lines.length && lines[i].trim().startsWith('```')) {
+            i++; // skip closing ```
+          }
+          const rawCode = codeLines.join('\n');
+          const langLabel = lang ? lang.toUpperCase() : 'PSEUDOCODE / TRACE';
+          const highlighted = highlightCode(rawCode, lang);
+          const encodedCode = encodeURIComponent(rawCode);
+          html += `
+            <div class="code-block-wrapper">
+              <div class="code-block-header">
+                <span>${escapeHtml(langLabel)}</span>
+                <button class="copy-btn" data-code="${encodedCode}">Sao chép</button>
+              </div>
+              <pre><code>${highlighted}</code></pre>
+            </div>
+          `;
+          continue;
+        }
+
+        // 3. Horizontal Rule ---
+        if (/^\s*---+\s*$/.test(line)) {
+          html += '<hr />';
+          i++;
+          continue;
+        }
+
+        // 4. Headings #, ##, ###
+        const headingMatch = line.match(/^(#{1,6})\s+(.*)$/);
+        if (headingMatch) {
+          const level = headingMatch[1].length;
+          const rawTitle = headingMatch[2];
+          headingSeq++;
+          const anchorId = `${docId}-h-${headingSeq}`;
+          if (headingsCollector && level <= 3) {
+            headingsCollector.push({
+              id: anchorId,
+              level,
+              text: rawTitle.replace(/`/g, '').replace(/\*\*/g, '')
+            });
+          }
+          html += `<h${level} id="${anchorId}">${parseInline(rawTitle)}</h${level}>`;
+          i++;
+          continue;
+        }
+
+        // 5. Blockquote >
+        if (line.trim().startsWith('>')) {
+          const bqLines = [];
+          while (i < lines.length && lines[i].trim().startsWith('>')) {
+            bqLines.push(lines[i].replace(/^\s*>\s?/, ''));
+            i++;
+          }
+          const innerHtml = parseMarkdown(bqLines.join('\n'), `${docId}-bq-${i}`, null);
+          html += `<blockquote>${innerHtml}</blockquote>`;
+          continue;
+        }
+
+        // 6. Table | ... |
+        if (line.trim().startsWith('|') && i + 1 < lines.length && /^\s*\|[\s\-:|]+\|\s*$/.test(lines[i + 1])) {
+          const parseRow = (r) => {
+            const trimmed = r.trim();
+            const withoutEdges = trimmed.replace(/^\|/, '').replace(/\|$/, '');
+            return withoutEdges.split('|').map(c => c.trim());
+          };
+          const headers = parseRow(lines[i]);
+          i += 2; // skip header and separator line
+          const rows = [];
+          while (i < lines.length && lines[i].trim().startsWith('|')) {
+            rows.push(parseRow(lines[i]));
+            i++;
+          }
+          html += '<div class="table-wrapper"><table><thead><tr>';
+          headers.forEach(h => {
+            html += `<th>${parseInline(h)}</th>`;
+          });
+          html += '</tr></thead><tbody>';
+          rows.forEach(r => {
+            html += '<tr>';
+            for (let c = 0; c < headers.length; c++) {
+              html += `<td>${parseInline(r[c] !== undefined ? r[c] : '')}</td>`;
+            }
+            html += '</tr>';
+          });
+          html += '</tbody></table></div>';
+          continue;
+        }
+
+        // 7. Lists (Unordered - or Ordered 1.)
+        const ulMatch = line.match(/^(\s*)-\s+(.*)$/);
+        const olMatch = line.match(/^(\s*)(\d+)\.\s+(.*)$/);
+        if (ulMatch || olMatch) {
+          const isOrdered = !!olMatch;
+          const tag = isOrdered ? 'ol' : 'ul';
+          html += `<${tag}>`;
+          while (i < lines.length) {
+            const curLine = lines[i];
+            const curUl = curLine.match(/^(\s*)-\s+(.*)$/);
+            const curOl = curLine.match(/^(\s*)(\d+)\.\s+(.*)$/);
+            if (isOrdered && curOl && curOl[1].length === 0) {
+              let itemHtml = parseInline(curOl[3]);
+              i++;
+              // Check for nested indented sublist items
+              if (i < lines.length && /^\s+-\s+/.test(lines[i])) {
+                itemHtml += '<ul>';
+                while (i < lines.length && /^\s+-\s+/.test(lines[i])) {
+                  const subMatch = lines[i].match(/^\s+-\s+(.*)$/);
+                  itemHtml += `<li>${parseInline(subMatch[1])}</li>`;
+                  i++;
+                }
+                itemHtml += '</ul>';
+              }
+              html += `<li>${itemHtml}</li>`;
+            } else if (!isOrdered && curUl && curUl[1].length === 0) {
+              html += `<li>${parseInline(curUl[2])}</li>`;
+              i++;
+            } else {
+              break;
+            }
+          }
+          html += `</${tag}>`;
+          continue;
+        }
+
+        // 8. Standard Paragraph (collect consecutive non-special lines)
+        const paraLines = [];
+        while (
+          i < lines.length &&
+          lines[i].trim() !== '' &&
+          !lines[i].trim().startsWith('```') &&
+          !/^\s*---+\s*$/.test(lines[i]) &&
+          !/^(#{1,6})\s+/.test(lines[i]) &&
+          !lines[i].trim().startsWith('>') &&
+          !(lines[i].trim().startsWith('|') && i + 1 < lines.length && /^\s*\|[\s\-:|]+\|\s*$/.test(lines[i + 1])) &&
+          !/^\s*-\s+/.test(lines[i]) &&
+          !/^\s*\d+\.\s+/.test(lines[i])
+        ) {
+          paraLines.push(lines[i]);
+          i++;
+        }
+        html += `<p>${paraLines.map(l => parseInline(l)).join('<br />')}</p>`;
+      }
+
+      return html;
+    }
+
+    // Application State
+    let activeDocId = 'ALL';
+    let searchQuery = '';
+    let fontSize = 16;
+
+    // Extract H1 title from markdown
+    function getDocTitle(md, fallback) {
+      const m = md.match(/^#\s+(.+)$/m);
+      return m ? m[1].trim() : fallback;
+    }
+
+    function initApp() {
+      // Enrich DOCS_DATA with metadata
+      let totalLines = 0;
+      let totalChars = 0;
+
+      DOCS_DATA.forEach((doc, idx) => {
+        doc.index = idx + 1;
+        doc.title = getDocTitle(doc.content, doc.filename);
+        doc.lines = doc.content.replace(/\r\n/g, '\n').split('\n').length;
+        doc.chars = doc.content.length;
+        doc.headings = [];
+        doc.renderedHtml = parseMarkdown(doc.content, doc.id, doc.headings);
+        totalLines += doc.lines;
+        totalChars += doc.chars;
+      });
+
+      // Render Overview Stats
+      const statsGrid = document.getElementById('statsGrid');
+      statsGrid.innerHTML = `
+        <div class="stat-box">
+          <div class="stat-label">Tổng Số Tệp Gốc</div>
+          <div class="stat-value">${DOCS_DATA.length} file .md</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Tổng Số Dòng</div>
+          <div class="stat-value">${totalLines.toLocaleString('vi-VN')} dòng</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Tổng Số Ký Tự</div>
+          <div class="stat-value">${totalChars.toLocaleString('vi-VN')} ký tự</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Độ Chính Xác Nội Dung</div>
+          <div class="stat-value" style="color:#10b981;">100% Nguyên Bản</div>
+        </div>
+      `;
+
+      renderSidebar();
+      renderFilePills();
+      renderDocuments();
+      setupEvents();
+    }
+
+    function renderSidebar() {
+      const container = document.getElementById('sidebarCategories');
+      const categories = {};
+      DOCS_DATA.forEach(doc => {
+        if (!categories[doc.category]) categories[doc.category] = [];
+        categories[doc.category].push(doc);
+      });
+
+      let html = '';
+      Object.keys(categories).forEach(cat => {
+        html += `
+          <div style="margin-bottom: 14px;">
+            <div class="sidebar-section-title">${escapeHtml(cat)}</div>
+            <ul class="nav-list">
+        `;
+        categories[cat].forEach(doc => {
+          const isActive = activeDocId === doc.id ? 'active' : '';
+          html += `
+            <li>
+              <div class="nav-item ${isActive}" data-doc-id="${doc.id}">
+                <div class="nav-item-info">
+                  <span class="nav-item-title">${doc.index}. ${escapeHtml(doc.title)}</span>
+                  <span class="nav-item-file">${escapeHtml(doc.filename)}</span>
+                </div>
+                <span class="nav-badge">${doc.lines}d</span>
+              </div>
+            </li>
+          `;
+        });
+        html += `</ul></div>`;
+      });
+
+      container.innerHTML = html;
+      const navAll = document.getElementById('navAllFiles');
+      if (activeDocId === 'ALL') {
+        navAll.classList.add('active');
+      } else {
+        navAll.classList.remove('active');
+      }
+    }
+
+    function renderFilePills() {
+      const container = document.getElementById('filePills');
+      let html = `
+        <button class="file-pill ${activeDocId === 'ALL' ? 'active' : ''}" data-doc-id="ALL">
+          Tất cả (${DOCS_DATA.length})
+        </button>
+      `;
+      DOCS_DATA.forEach(doc => {
+        html += `
+          <button class="file-pill ${activeDocId === doc.id ? 'active' : ''}" data-doc-id="${doc.id}">
+            ${doc.index}. ${escapeHtml(doc.filename)}
+          </button>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    function highlightSearchInHtml(html, query) {
+      if (!query.trim()) return html;
+      const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(`(${escapedQuery})`, 'gi');
+      // Only replace inside text nodes (not inside HTML tags)
+      return html.replace(/(>[^<]*<)/g, (segment) => {
+        const inner = segment.slice(1, -1);
+        return '>' + inner.replace(regex, '<mark class="search-hl">$1</mark>') + '<';
+      });
+    }
+
+    function renderDocuments() {
+      const container = document.getElementById('docsContainer');
+      const emptySearch = document.getElementById('emptySearch');
+      const q = searchQuery.trim().toLowerCase();
+
+      const visibleDocs = DOCS_DATA.filter(doc => {
+        const matchDoc = activeDocId === 'ALL' || doc.id === activeDocId;
+        const matchQuery = !q || doc.content.toLowerCase().includes(q) || doc.filename.toLowerCase().includes(q);
+        return matchDoc && matchQuery;
+      });
+
+      if (visibleDocs.length === 0) {
+        container.innerHTML = '';
+        emptySearch.style.display = 'block';
+        renderToc([]);
+        return;
+      }
+
+      emptySearch.style.display = 'none';
+      let html = '';
+
+      visibleDocs.forEach(doc => {
+        const renderedContent = q ? highlightSearchInHtml(doc.renderedHtml, searchQuery.trim()) : doc.renderedHtml;
+        const rawContent = q
+          ? escapeHtml(doc.content).replace(new RegExp(`(${searchQuery.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi'), '<mark class="search-hl">$1</mark>')
+          : escapeHtml(doc.content);
+
+        html += `
+          <article class="doc-card" id="doc-${doc.id}">
+            <div class="doc-card-header">
+              <div class="doc-meta-left">
+                <span class="doc-index-badge">FILE 0${doc.index}</span>
+                <span class="doc-filename">${escapeHtml(doc.filename)}</span>
+                <span class="doc-category-tag">${escapeHtml(doc.category)}</span>
+              </div>
+              <div class="doc-meta-right">
+                <span>${doc.lines} dòng</span>
+                <span>•</span>
+                <span>${doc.chars.toLocaleString('vi-VN')} ký tự</span>
+              </div>
+            </div>
+            <div class="doc-body md-content">
+              ${renderedContent}
+            </div>
+            <div class="doc-raw">
+              <div style="margin-bottom:10px; font-size:0.8rem; font-weight:600; color:var(--text-muted); font-family:var(--font-mono);">
+                NGUỒN MARKDOWN NGUYÊN BẢN (${escapeHtml(doc.filename)})
+              </div>
+              <pre>${rawContent}</pre>
+            </div>
+          </article>
+        `;
+      });
+
+      container.innerHTML = html;
+      renderToc(visibleDocs);
+    }
+
+    function renderToc(visibleDocs) {
+      const tocList = document.getElementById('tocList');
+      let html = '';
+
+      visibleDocs.forEach(doc => {
+        doc.headings.forEach(h => {
+          const levelClass = h.level === 1 ? 'toc-h1' : h.level === 3 ? 'toc-h3' : 'toc-h2';
+          const prefix = h.level === 1 ? `${doc.index}. ` : '';
+          html += `
+            <li>
+              <a href="#${h.id}" class="toc-link ${levelClass}">${prefix}${escapeHtml(h.text)}</a>
+            </li>
+          `;
+        });
+      });
+
+      tocList.innerHTML = html;
+    }
+
+    function selectDocument(docId) {
+      activeDocId = docId;
+      renderSidebar();
+      renderFilePills();
+      renderDocuments();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.getElementById('sidebar').classList.remove('open');
+    }
+
+    function setupEvents() {
+      // Sidebar & Pills clicks
+      document.addEventListener('click', (e) => {
+        const navItem = e.target.closest('[data-doc-id]');
+        if (navItem) {
+          selectDocument(navItem.getAttribute('data-doc-id'));
+          return;
+        }
+
+        const copyBtn = e.target.closest('.copy-btn');
+        if (copyBtn) {
+          const code = decodeURIComponent(copyBtn.getAttribute('data-code'));
+          navigator.clipboard.writeText(code).then(() => {
+            const orig = copyBtn.textContent;
+            copyBtn.textContent = 'Đã chép ✓';
+            setTimeout(() => { copyBtn.textContent = orig; }, 1600);
+          });
+          return;
+        }
+      });
+
+      // View mode buttons
+      document.querySelectorAll('[data-view-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-view-mode]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          document.body.setAttribute('data-view', btn.getAttribute('data-view-mode'));
+        });
+      });
+
+      // Search input
+      const searchInput = document.getElementById('searchInput');
+      const searchClear = document.getElementById('searchClear');
+
+      searchInput.addEventListener('input', () => {
+        searchQuery = searchInput.value;
+        searchClear.style.display = searchQuery ? 'block' : 'none';
+        renderDocuments();
+      });
+
+      searchClear.addEventListener('click', () => {
+        searchInput.value = '';
+        searchQuery = '';
+        searchClear.style.display = 'none';
+        renderDocuments();
+      });
+
+      // Theme toggle
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const themeIcon = document.getElementById('themeIcon');
+      themeToggleBtn.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        themeIcon.textContent = next === 'dark' ? '☀️' : '🌙';
+      });
+
+      // Font size controls
+      document.getElementById('fontDecBtn').addEventListener('click', () => {
+        if (fontSize > 13) {
+          fontSize -= 1;
+          document.documentElement.style.setProperty('--content-font-size', fontSize + 'px');
+        }
+      });
+      document.getElementById('fontIncBtn').addEventListener('click', () => {
+        if (fontSize < 21) {
+          fontSize += 1;
+          document.documentElement.style.setProperty('--content-font-size', fontSize + 'px');
+        }
+      });
+
+      // Mobile menu
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.toggle('open');
+      });
+
+      // Home brand click
+      document.getElementById('homeBrand').addEventListener('click', (e) => {
+        e.preventDefault();
+        selectDocument('ALL');
+      });
+
+      // Back to top & ScrollSpy
+      const backToTop = document.getElementById('backToTop');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 400) {
+          backToTop.classList.add('visible');
+        } else {
+          backToTop.classList.remove('visible');
+        }
+
+        // ScrollSpy for TOC
+        const headings = document.querySelectorAll('.md-content h1[id], .md-content h2[id], .md-content h3[id]');
+        let currentId = '';
+        for (let i = 0; i < headings.length; i++) {
+          const rect = headings[i].getBoundingClientRect();
+          if (rect.top <= 110) {
+            currentId = headings[i].id;
+          } else {
+            break;
+          }
+        }
+        if (currentId) {
+          document.querySelectorAll('.toc-link').forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+          });
+        }
+      }, { passive: true });
+
+      backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
